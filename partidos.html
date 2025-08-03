@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bíblico  - Iglesia de los Elegidos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(102, 126, 234, 0.4) 0%, transparent 50%);
+            animation: backgroundFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffd700;
+            animation: shootingStar 3s linear infinite;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(-100px) translateY(-100px);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px));
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes slideInFromTop {
+            0% { transform: translateY(-100%) scale(0.8); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes rainbowGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 150, 0.8); }
+            20% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+            40% { box-shadow: 0 0 30px rgba(0, 255, 150, 0.8); }
+            60% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.8); }
+            80% { box-shadow: 0 0 30px rgba(150, 0, 255, 0.8); }
+            100% { box-shadow: 0 0 30px rgba(255, 0, 150, 0.8); }
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border-bottom: 4px solid #ffd700;
+            animation: slideInFromTop 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            animation: headerShine 4s linear infinite;
+        }
+
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .church-name {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #fff, #ffd700, #ff6b6b, #ffd700);
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowGlow 3s infinite, gradientMove 4s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #fff;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 3px solid rgba(255, 215, 0, 0.4);
+            animation: pulse 4s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b, #667eea, #ffd700);
+            background-size: 400% 400%;
+            border-radius: 30px;
+            animation: gradientMove 3s linear infinite;
+            z-index: -1;
+        }
+
+        .game-screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 4px solid #ffd700;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .question-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 15px;
+            margin: 2rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(255, 215, 0, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .number-btn {
+            width: 70px;
+            height: 70px;
+            border: none;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .number-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .number-btn:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .number-btn:hover {
+            transform: translateY(-5px) scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .number-btn.used {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            opacity: 0.6;
+            transform: scale(0.9);
+        }
+
+        .question-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .timer-container {
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .timer-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            position: relative;
+            background: conic-gradient(#ffd700 0deg, #ff6b6b 180deg, #667eea 360deg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-circle.running {
+            animation: rotateTimer 20s linear;
+        }
+
+        .timer-circle.warning {
+            animation: rotateTimer 20s linear, warningPulse 0.5s infinite;
+        }
+
+        @keyframes rotateTimer {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes warningPulse {
+            0% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 107, 1); }
+            100% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+        }
+
+        .timer-inner {
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .timer.warning {
+            color: #e74c3c;
+            animation: timerPulse 0.5s infinite;
+        }
+
+        @keyframes timerPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 2px solid #ffd700;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffd700, #2ecc71);
+            transition: width 0.1s linear;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            margin: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .answer-container {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.2));
+            border: 3px solid #2ecc71;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-text {
+            font-size: 1.4rem;
+            color: #27ae60;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .buttons-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .alarm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.95), rgba(192, 57, 43, 0.95));
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: alarmFlash 0.3s infinite;
+        }
+
+        @keyframes alarmFlash {
+            0% { background: radial-gradient(circle, rgba(231, 76, 60, 0.95), rgba(192, 57, 43, 0.95)); }
+            50% { background: radial-gradient(circle, rgba(255, 69, 58, 0.95), rgba(255, 107, 107, 0.95)); }
+            100% { background: radial-gradient(circle, rgba(231, 76, 60, 0.95), rgba(192, 57, 43, 0.95)); }
+        }
+
+        .alarm-text {
+            font-size: 6rem;
+            font-weight: 900;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 2rem;
+            animation: alarmShake 0.1s infinite;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes alarmShake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .stats {
+            background: linear-gradient(135deg, rgba(52, 73, 94, 0.2), rgba(44, 62, 80, 0.2));
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-item {
+            display: inline-block;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .volume-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .volume-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .church-name { font-size: 2rem; }
+            .main-title { font-size: 2.5rem; }
+            .question-text { font-size: 1.2rem; }
+            .timer { font-size: 3rem; }
+            .alarm-text { font-size: 4rem; }
+            .timer-circle { width: 150px; height: 150px; }
+            .timer-inner { width: 120px; height: 120px; }
+            .question-selector { 
+                grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+                padding: 1rem;
+            }
+            .number-btn { width: 60px; height: 60px; font-size: 1rem; }
+        }
+
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-effects"></div>
+    <div class="starfield" id="starfield"></div>
+    <div class="floating-icons" id="floatingIcons"></div>
+
+    <button class="volume-btn" id="volumeBtn" onclick="toggleSound()">🔊</button>
+    
+    <div class="header">
+        <div class="church-name">🏛️ IGLESIA DE LOS ELEGIDOS 🏛️</div>
+        <div class="subtitle">Asamblea Cristiana de Curicó</div>
+        <div class="main-title">⭐ QUIZ BÍBLICO  2025 ⭐</div>
+        
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="setLanguage('es')" data-lang="es">
+                🇪🇸 Español
+            </button>
+            <button class="lang-btn" onclick="setLanguage('fr')" data-lang="fr">
+                🇫🇷 Français
+            </button>
+            <button class="lang-btn" onclick="setLanguage('ht')" data-lang="ht">
+                🇭🇹 Kreyòl
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-screen" id="welcomeScreen">
+            <h2 id="welcomeTitle" style="color: #ffd700; margin-bottom: 2rem; font-size: 3rem;">🎯 ¡DESAFÍO BÍBLICO ULTRA ! 🎯</h2>
+            <p id="welcomeText" style="color: white; font-size: 1.4rem; margin-bottom: 2rem; line-height: 1.6;">
+                Experimenta el quiz bíblico más avanzado jamás creado.<br>
+                ¡20 segundos por pregunta, efectos sonoros  y exactamente 130 preguntas!
+            </p>
+            <div class="stats">
+                <div class="stat-item">📚 Total de Preguntas: <span id="totalQuestions">130</span></div>
+                <div class="stat-item">⏱️ Tiempo por Pregunta: 20 segundos</div>
+                <div class="stat-item">🎵 Efectos Sonoros: </div>
+                <div class="stat-item">🌍 Idiomas: 3</div>
+            </div>
+            <button class="btn" onclick="startGame()" id="startGameBtn">🚀 COMENZAR AVENTURA BÍBLICA 🚀</button>
+        </div>
+
+        <div class="game-screen" id="gameScreen">
+            <h3 id="selectQuestionText" style="text-align: center; color: #667eea; margin-bottom: 1rem; font-size: 1.5rem;">Selecciona un número de pregunta:</h3>
+            <div class="question-selector" id="questionSelector"></div>
+            
+            <div id="questionDisplay" style="display: none;">
+                <div class="question-container">
+                    <div class="question-text" id="questionText"></div>
+                </div>
+                
+                <div class="timer-container">
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="timer-inner">
+                            <div class="timer" id="timer">20</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn" id="startBtn" onclick="startTimer()">⏰ INICIAR</button>
+                    <button class="btn secondary" id="showAnswerBtn" onclick="showAnswer()" style="display: none;">👁️ VER RESPUESTA</button>
+                    <button class="btn" id="newQuestionBtn" onclick="selectNewQuestion()" style="display: none;">🔄 NUEVA PREGUNTA</button>
+                </div>
+                
+                <div class="answer-container" id="answerContainer" style="display: none;">
+                    <div class="answer-text" id="answerText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alarm-overlay" id="alarmOverlay">
+        <div>
+            <div class="alarm-text" id="alarmText">⏰ ¡TIEMPO AGOTADO! ⏰</div>
+            <div style="font-size: 2rem; margin-top: 1rem; color: white; text-align: center;" id="alarmSubtext">Se acabó el tiempo</div>
+        </div>
+    </div>
+
+    <script>
+        // SISTEMA DE SONIDOS AVANZADO
+        class SoundSystem {
+            constructor() {
+                this.audioContext = null;
+                this.enabled = true;
+                this.initAudio();
+            }
+
+            initAudio() {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.log('Audio no soportado');
+                }
+            }
+
+            createTone(frequency, duration, type = 'sine') {
+                if (!this.enabled || !this.audioContext) return;
+                
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(this.audioContext.destination);
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = type;
+                
+                gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.1, this.audioContext.currentTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + duration);
+                
+                oscillator.start(this.audioContext.currentTime);
+                oscillator.stop(this.audioContext.currentTime + duration);
+            }
+
+            playTick() {
+                this.createTone(800, 0.1, 'square');
+            }
+
+            playWarning() {
+                this.createTone(1000, 0.2, 'sawtooth');
+            }
+
+            playAlarm() {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        this.createTone(500 + i * 100, 0.3, 'square');
+                    }, i * 200);
+                }
+            }
+
+            playSuccess() {
+                const notes = [523, 659, 784];
+                notes.forEach((note, i) => {
+                    setTimeout(() => {
+                        this.createTone(note, 0.3);
+                    }, i * 100);
+                });
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                return this.enabled;
+            }
+        }
+
+        const soundSystem = new SoundSystem();
+
+        // BASE DE DATOS DE EXACTAMENTE 130 PREGUNTAS EN 3 IDIOMAS
+        const questionsDatabase = {
+            es: [
+                // 130 PREGUNTAS EXACTAS EN ESPAÑOL
+                { id: 1, question: "¿Cuáles son los nombres de los dos pilares del Templo de Salomón?", answer: "Jachin ('Él establecerá') y Boaz ('En él está la fuerza')" },
+                { id: 2, question: "¿Cuál es el primer libro de la Biblia?", answer: "Génesis" },
+                { id: 3, question: "¿Cómo se llama el jardín donde vivían Adán y Eva?", answer: "Jardín del Edén" },
+                { id: 4, question: "¿Cómo se llama el barco de Noé?", answer: "Arca de Noé" },
+                { id: 5, question: "¿Qué zarza ardía sin consumirse donde Dios habló a Moisés?", answer: "Zarza ardiente" },
+                { id: 6, question: "¿Qué mar se abrió para que pasaran los israelitas?", answer: "Mar Rojo" },
+                { id: 7, question: "¿Cómo se llama el alimento que caía del cielo en el desierto?", answer: "Maná" },
+                { id: 8, question: "¿Cuántos mandamientos dio Dios en el monte Sinaí?", answer: "Diez mandamientos" },
+                { id: 9, question: "¿Qué ciudad tenía muros que cayeron después de siete días?", answer: "Jericó" },
+                { id: 10, question: "¿Quién venció a Goliat con una piedra?", answer: "David" },
+                { id: 11, question: "¿Qué moabita se convirtió en bisabuela del rey David?", answer: "Rut" },
+                { id: 12, question: "¿Qué rey pidió sabiduría a Dios?", answer: "Salomón" },
+                { id: 13, question: "¿Qué profeta hizo descender fuego del cielo en el Carmelo?", answer: "Elías" },
+                { id: 14, question: "¿Quién estuvo tres días en el vientre de un gran pez?", answer: "Jonás" },
+                { id: 15, question: "¿En qué evangelio está Juan 3:16?", answer: "Juan" },
+                { id: 16, question: "¿En qué ciudad nació Jesús?", answer: "Belén" },
+                { id: 17, question: "¿En qué río bautizaba Juan el Bautista?", answer: "Río Jordán" },
+                { id: 18, question: "¿Qué discípulo caminó sobre el agua?", answer: "Pedro" },
+                { id: 19, question: "¿A quién resucitó Jesús después de cuatro días?", answer: "Lázaro" },
+                { id: 20, question: "¿Dónde fue crucificado Jesús?", answer: "Gólgota" },
+                { id: 21, question: "¿En qué monte ascendió Jesús al cielo?", answer: "Monte de los Olivos" },
+                { id: 22, question: "¿En qué día descendió el Espíritu Santo?", answer: "Pentecostés" },
+                { id: 23, question: "¿Cómo se llamaba Pablo antes de su conversión?", answer: "Saulo" },
+                { id: 24, question: "¿Cuál es el versículo más corto de la Biblia?", answer: "Jesús lloró" },
+                { id: 25, question: "¿Quién fue el primer mártir cristiano?", answer: "Esteban" },
+                { id: 26, question: "¿Cuántas codos medía el arca de Noé de largo?", answer: "300 codos" },
+                { id: 27, question: "¿Qué rey fue ungido primero por Samuel?", answer: "Saúl" },
+                { id: 28, question: "¿Cuántos hijos tuvo Jacob?", answer: "Doce" },
+                { id: 29, question: "¿Quién reemplazó a Judas Iscariote?", answer: "Matías" },
+                { id: 30, question: "¿Cuál es la última palabra de la Biblia?", answer: "Amén" },
+                { id: 31, question: "¿Qué significa Emanuel?", answer: "Dios con nosotros" },
+                { id: 32, question: "¿Dónde está enterrado Abraham?", answer: "Cueva de Macpela" },
+                { id: 33, question: "¿Qué profeta vio el valle de huesos secos?", answer: "Ezequiel" },
+                { id: 34, question: "¿Cómo se llamaba el hermano gigante de Goliat?", answer: "Lahmi" },
+                { id: 35, question: "¿Quién escribió tradicionalmente Eclesiastés?", answer: "Salomón (Qohelet)" },
+                { id: 36, question: "¿Cómo se llamaba el hijo de Abraham con Agar?", answer: "Ismael" },
+                { id: 37, question: "¿Qué juez usó una quijada de asno?", answer: "Sansón" },
+                { id: 38, question: "¿Cuántos años reinó Manasés?", answer: "55 años" },
+                { id: 39, question: "¿Qué profeta fue llevado al cielo en carro de fuego?", answer: "Elías" },
+                { id: 40, question: "¿Dónde están los cuatro caballos del Apocalipsis?", answer: "Apocalipsis 6" },
+                { id: 41, question: "¿Qué evangelio relata el agua convertida en vino?", answer: "Juan" },
+                { id: 42, question: "¿Quién interpretó los sueños de Nabucodonosor?", answer: "Daniel" },
+                { id: 43, question: "¿Qué rey murió en Meguido?", answer: "Josías" },
+                { id: 44, question: "¿Qué sacerdote tocó el arca y murió?", answer: "Uza" },
+                { id: 45, question: "¿Qué apóstol vio animales en un lienzo?", answer: "Pedro" },
+                { id: 46, question: "¿Quién escribió el Salmo 23?", answer: "David" },
+                { id: 47, question: "¿Cuántas tribus fueron exiliadas a Asiria?", answer: "Diez" },
+                { id: 48, question: "¿Qué profeta habla de un arrebatado en una cueva?", answer: "Miqueas" },
+                { id: 49, question: "¿Quién escribió Hebreos 11:1?", answer: "Autor desconocido de Hebreos" },
+                { id: 50, question: "¿Qué ángel anunció a María?", answer: "Gabriel" },
+                { id: 51, question: "¿Cuántas veces habló la serpiente a Eva?", answer: "Una vez" },
+                { id: 52, question: "¿Quién pidió un corazón sabio?", answer: "Salomón" },
+                { id: 53, question: "¿Qué profeta escribió un canto de 200 versos?", answer: "Débora" },
+                { id: 54, question: "¿Qué evangelistas mencionan la parábola del sembrador?", answer: "Mateo, Marcos y Lucas" },
+                { id: 55, question: "¿Cuál es la primera palabra del Cántico de Débora?", answer: "Shirah (Canto)" },
+                { id: 56, question: "¿Dónde se menciona poéticamente una tormenta?", answer: "Job 38" },
+                { id: 57, question: "¿A quién llamó Jesús hijos del trueno?", answer: "Santiago y Juan" },
+                { id: 58, question: "¿Quién construyó el muro de Jerusalén bajo Artajerjes?", answer: "Nehemías" },
+                { id: 59, question: "¿Cuál es el salmo más largo?", answer: "Salmo 119" },
+                { id: 60, question: "¿Quién escribió Gálatas?", answer: "Pablo" },
+                { id: 61, question: "¿Qué libro dice 'Todo pasa, solo Dios permanece'?", answer: "Eclesiastés" },
+                { id: 62, question: "¿Quién escribió sobre los cuatro seres vivientes?", answer: "Ezequiel" },
+                { id: 63, question: "¿Quién instituyó la lectura pública de la Ley?", answer: "Esdras" },
+                { id: 64, question: "¿Cuál es el libro de lamentación de Jerusalén?", answer: "Lamentaciones" },
+                { id: 65, question: "¿Cuál es el libro de amor de Salomón?", answer: "Cantar de los Cantares" },
+                { id: 66, question: "¿Qué libro comienza con 'Así dice Amós'?", answer: "Amós" },
+                { id: 67, question: "¿Qué profeta consoló con 'Una voz en el desierto'?", answer: "Isaías" },
+                { id: 68, question: "¿Qué libro relata el sitio de Jerusalén por Roma?", answer: "Jeremías" },
+                { id: 69, question: "¿Qué libro cuenta la historia de Job?", answer: "Job" },
+                { id: 70, question: "¿Qué salmo dice 'Dios es refugio y fortaleza'?", answer: "Salmo 46" },
+                { id: 71, question: "¿Dónde dice 'Regocijaos en el Señor siempre'?", answer: "Filipenses" },
+                { id: 72, question: "¿Qué libro dice 'Todo tiene su tiempo'?", answer: "Eclesiastés" },
+                { id: 73, question: "¿Qué libro describe la visión de Ezequiel?", answer: "Ezequiel" },
+                { id: 74, question: "¿Qué libro cuenta el retorno de Babilonia con Esdras?", answer: "Esdras" },
+                { id: 75, question: "¿Qué libro habla de la restauración del muro?", answer: "Nehemías" },
+                { id: 76, question: "¿Qué libro cuenta cómo Ester salvó a su pueblo?", answer: "Ester" },
+                { id: 77, question: "¿Qué libro narra la lealtad de Rut?", answer: "Rut" },
+                { id: 78, question: "¿Qué libro contiene la biografía de Jesús por Lucas?", answer: "Lucas" },
+                { id: 79, question: "¿Dónde está la oración del Padre Nuestro?", answer: "Mateo 6" },
+                { id: 80, question: "¿Qué profeta habla del derramamiento del Espíritu?", answer: "Joel" },
+                { id: 81, question: "¿Qué libro profético tiene un solo capítulo?", answer: "Abdías" },
+                { id: 82, question: "¿Qué profeta habla de niños como instrumentos?", answer: "Miqueas" },
+                { id: 83, question: "¿Qué libro profético tiene solo tres capítulos?", answer: "Nahum" },
+                { id: 84, question: "¿Dónde se cuenta que Elías huyó de Jezabel?", answer: "1 Reyes 19" },
+                { id: 85, question: "¿Qué libro explica la ley deuteronómica?", answer: "Deuteronomio" },
+                { id: 86, question: "¿Qué libro sigue a Deuteronomio?", answer: "Josué" },
+                { id: 87, question: "¿Cuál es el último libro histórico del AT?", answer: "Ester" },
+                { id: 88, question: "¿Qué libro abre el Nuevo Testamento?", answer: "Mateo" },
+                { id: 89, question: "¿Qué libro cierra el Nuevo Testamento?", answer: "Apocalipsis" },
+                { id: 90, question: "¿Quién se considera autor tradicional de Mateo?", answer: "Apóstol Mateo" },
+                { id: 91, question: "¿En qué capítulos está el Sermón del Monte?", answer: "Mateo 5-7" },
+                { id: 92, question: "¿Quién escribió Marcos según la tradición?", answer: "Marcos, discípulo de Pablo y Pedro" },
+                { id: 93, question: "¿Qué libro describe el trabajo de los apóstoles?", answer: "Hechos" },
+                { id: 94, question: "¿Quién escribió el evangelio de Lucas?", answer: "Lucas, médico e historiador" },
+                { id: 95, question: "¿Dónde está el primer milagro según Juan?", answer: "Juan 2 (bodas de Caná)" },
+                { id: 96, question: "¿Qué apóstol escribió más cartas?", answer: "Pablo" },
+                { id: 97, question: "¿Dónde está la lista del fruto del Espíritu?", answer: "Gálatas 5:22-23" },
+                { id: 98, question: "¿Qué carta comienza 'Pablo, siervo de Cristo'?", answer: "Romanos" },
+                { id: 99, question: "¿Quién escribió la carta de Santiago?", answer: "Santiago, hermano de Jesús" },
+                { id: 100, question: "¿En qué carta Pablo dice 'He acabado la carrera'?", answer: "2 Timoteo" },
+                { id: 101, question: "¿Quién recibió la visión del Apocalipsis?", answer: "Juan" },
+                { id: 102, question: "¿Dónde está la parábola del hijo pródigo?", answer: "Lucas 15" },
+                { id: 103, question: "¿Qué libro traza los viajes misioneros de Pablo?", answer: "Hechos" },
+                { id: 104, question: "¿Dónde está la conversación con la samaritana?", answer: "Juan 4" },
+                { id: 105, question: "¿Cuántas cartas escribió Pedro?", answer: "Dos" },
+                { id: 106, question: "¿A quién escribió Pablo la carta a Filemón?", answer: "Filemón" },
+                { id: 107, question: "¿Cuántas cartas escribió Pablo a Timoteo?", answer: "Dos" },
+                { id: 108, question: "¿Cuántas cartas escribió Pablo a los Corintios?", answer: "Dos" },
+                { id: 109, question: "¿A qué iglesia escribió la carta a los Filipenses?", answer: "Iglesia de Filipos" },
+                { id: 110, question: "¿Qué carta comienza 'Dios habló antiguamente'?", answer: "Hebreos" },
+                { id: 111, question: "¿Cuáles son las cartas pastorales?", answer: "1 Timoteo, 2 Timoteo, Tito" },
+                { id: 112, question: "¿En qué carta se discute sufrimiento y esperanza?", answer: "1 Pedro" },
+                { id: 113, question: "¿Dónde dice Jesús 'Yo soy la vid verdadera'?", answer: "Juan 15" },
+                { id: 114, question: "¿Dónde está la oración del Padre Nuestro en Lucas?", answer: "Lucas 11" },
+                { id: 115, question: "¿Qué capítulos del Apocalipsis hablan de siete iglesias?", answer: "Apocalipsis 2-3" },
+                { id: 116, question: "¿Dónde están los cuatro seres vivientes con ojos?", answer: "Apocalipsis 4" },
+                { id: 117, question: "¿Dónde pregunta Dios '¿Por qué me persigues?'", answer: "Hechos 9" },
+                { id: 118, question: "¿Dónde dice Jesús 'Yo soy la luz del mundo'?", answer: "Juan 8" },
+                { id: 119, question: "¿Dónde cantaron Pablo y Silas en la cárcel?", answer: "Hechos 16" },
+                { id: 120, question: "¿Dónde está la parábola del buen samaritano?", answer: "Lucas 10" },
+                { id: 121, question: "¿Dónde dice Pablo 'Andad en el Espíritu'?", answer: "Gálatas 5" },
+                { id: 122, question: "¿Dónde dice Jesús 'Yo soy el camino'?", answer: "Juan 14" },
+                { id: 123, question: "¿Dónde está el primer milagro en Caná?", answer: "Juan 2" },
+                { id: 124, question: "¿Dónde está la Gran Comisión?", answer: "Mateo 28" },
+                { id: 125, question: "¿Dónde declara Jesús 'Toda potestad me es dada'?", answer: "Mateo 28:18" },
+                { id: 126, question: "¿Dónde dice Juan 'Dios es amor'?", answer: "1 Juan 4:8" },
+                { id: 127, question: "¿Dónde está la definición de fe en Hebreos?", answer: "Hebreos 11:1" },
+                { id: 128, question: "¿Dónde advierte sobre lobos con piel de oveja?", answer: "Mateo 7:15" },
+                { id: 129, question: "¿Dónde anuncian 'No está aquí, ha resucitado'?", answer: "Mateo 28:6" },
+                { id: 130, question: "¿Dónde dice Jesús 'Tu fe te ha salvado'?", answer: "Lucas 7:50" }
+            ],
+            fr: [
+                // LAS MISMAS 130 PREGUNTAS EN FRANCÉS
+                { id: 1, question: "Quels sont les noms des deux piliers du Temple de Salomon?", answer: "Jachin ('Il établira') et Boaz ('En lui est la force')" },
+                { id: 2, question: "Quel est le premier livre de la Bible?", answer: "Genèse" },
+                { id: 3, question: "Comment s'appelle le jardin où vivaient Adam et Ève?", answer: "Jardin d'Éden" },
+                { id: 4, question: "Comment s'appelle le bateau de Noé?", answer: "Arche de Noé" },
+                { id: 5, question: "Quel buisson brûlait sans se consumer où Dieu parla à Moïse?", answer: "Buisson ardent" },
+                { id: 6, question: "Quelle mer s'est ouverte pour laisser passer les Israélites?", answer: "Mer Rouge" },
+                { id: 7, question: "Comment s'appelle la nourriture qui tombait du ciel dans le désert?", answer: "Manne" },
+                { id: 8, question: "Combien de commandements Dieu a-t-il donnés sur le mont Sinaï?", answer: "Dix commandements" },
+                { id: 9, question: "Quelle ville avait des murs qui sont tombés après sept jours?", answer: "Jéricho" },
+                { id: 10, question: "Qui a vaincu Goliath avec une pierre?", answer: "David" },
+                { id: 11, question: "Quelle Moabite est devenue arrière-grand-mère du roi David?", answer: "Ruth" },
+                { id: 12, question: "Quel roi a demandé la sagesse à Dieu?", answer: "Salomon" },
+                { id: 13, question: "Quel prophète a fait descendre le feu du ciel au Carmel?", answer: "Élie" },
+                { id: 14, question: "Qui est resté trois jours dans le ventre d'un grand poisson?", answer: "Jonas" },
+                { id: 15, question: "Dans quel évangile se trouve Jean 3:16?", answer: "Jean" },
+                { id: 16, question: "Dans quelle ville Jésus est-il né?", answer: "Bethléem" },
+                { id: 17, question: "Dans quel fleuve Jean-Baptiste baptisait-il?", answer: "Fleuve Jourdain" },
+                { id: 18, question: "Quel disciple a marché sur l'eau?", answer: "Pierre" },
+                { id: 19, question: "Qui Jésus a-t-il ressuscité après quatre jours?", answer: "Lazare" },
+                { id: 20, question: "Où Jésus a-t-il été crucifié?", answer: "Golgotha" },
+                { id: 21, question: "Sur quelle montagne Jésus est-il monté au ciel?", answer: "Mont des Oliviers" },
+                { id: 22, question: "Quel jour le Saint-Esprit est-il descendu?", answer: "Pentecôte" },
+                { id: 23, question: "Comment s'appelait Paul avant sa conversion?", answer: "Saul" },
+                { id: 24, question: "Quel est le verset le plus court de la Bible?", answer: "Jésus pleura" },
+                { id: 25, question: "Qui fut le premier martyr chrétien?", answer: "Étienne" },
+                { id: 26, question: "Combien de coudées mesurait l'arche de Noé en longueur?", answer: "300 coudées" },
+                { id: 27, question: "Quel roi fut oint en premier par Samuel?", answer: "Saül" },
+                { id: 28, question: "Combien de fils Jacob a-t-il eu?", answer: "Douze" },
+                { id: 29, question: "Qui a remplacé Judas Iscariote?", answer: "Matthias" },
+                { id: 30, question: "Quel est le dernier mot de la Bible?", answer: "Amen" },
+                { id: 31, question: "Que signifie Emmanuel?", answer: "Dieu avec nous" },
+                { id: 32, question: "Où Abraham est-il enterré?", answer: "Grotte de Machpélah" },
+                { id: 33, question: "Quel prophète a vu la vallée d'ossements desséchés?", answer: "Ézéchiel" },
+                { id: 34, question: "Comment s'appelait le frère géant de Goliath?", answer: "Lahmi" },
+                { id: 35, question: "Qui a écrit traditionnellement l'Ecclésiaste?", answer: "Salomon (Qohélet)" },
+                { id: 36, question: "Comment s'appelait le fils d'Abraham avec Agar?", answer: "Ismaël" },
+                { id: 37, question: "Quel juge a utilisé une mâchoire d'âne?", answer: "Samson" },
+                { id: 38, question: "Combien d'années Manassé a-t-il régné?", answer: "55 ans" },
+                { id: 39, question: "Quel prophète fut emporté au ciel dans un char de feu?", answer: "Élie" },
+                { id: 40, question: "Où sont les quatre chevaux de l'Apocalypse?", answer: "Apocalypse 6" },
+                { id: 41, question: "Quel évangile raconte l'eau changée en vin?", answer: "Jean" },
+                { id: 42, question: "Qui a interprété les rêves de Nabuchodonosor?", answer: "Daniel" },
+                { id: 43, question: "Quel roi est mort à Meguiddo?", answer: "Josias" },
+                { id: 44, question: "Quel prêtre a touché l'arche et est mort?", answer: "Uzza" },
+                { id: 45, question: "Quel apôtre a vu des animaux dans un linge?", answer: "Pierre" },
+                { id: 46, question: "Qui a écrit le Psaume 23?", answer: "David" },
+                { id: 47, question: "Combien de tribus furent exilées en Assyrie?", answer: "Dix" },
+                { id: 48, question: "Quel prophète parle d'un ravi dans une grotte?", answer: "Michée" },
+                { id: 49, question: "Qui a écrit Hébreux 11:1?", answer: "Auteur inconnu d'Hébreux" },
+                { id: 50, question: "Quel ange a annoncé à Marie?", answer: "Gabriel" },
+                { id: 51, question: "Combien de fois le serpent a-t-il parlé à Ève?", answer: "Une fois" },
+                { id: 52, question: "Qui a demandé un cœur sage?", answer: "Salomon" },
+                { id: 53, question: "Quel prophète a écrit un chant de 200 versets?", answer: "Débora" },
+                { id: 54, question: "Quels évangélistes mentionnent la parabole du semeur?", answer: "Matthieu, Marc et Luc" },
+                { id: 55, question: "Quel est le premier mot du Cantique de Débora?", answer: "Shirah (Chant)" },
+                { id: 56, question: "Où une tempête est-elle mentionnée poétiquement?", answer: "Job 38" },
+                { id: 57, question: "Qui Jésus a-t-il appelé fils du tonnerre?", answer: "Jacques et Jean" },
+                { id: 58, question: "Qui a construit le mur de Jérusalem sous Artaxerxès?", answer: "Néhémie" },
+                { id: 59, question: "Quel est le psaume le plus long?", answer: "Psaume 119" },
+                { id: 60, question: "Qui a écrit Galates?", answer: "Paul" },
+                { id: 61, question: "Quel livre dit 'Tout passe, seul Dieu demeure'?", answer: "Ecclésiaste" },
+                { id: 62, question: "Qui a écrit sur les quatre êtres vivants?", answer: "Ézéchiel" },
+                { id: 63, question: "Qui a institué la lecture publique de la Loi?", answer: "Esdras" },
+                { id: 64, question: "Quel est le livre de lamentation de Jérusalem?", answer: "Lamentations" },
+                { id: 65, question: "Quel est le livre d'amour de Salomon?", answer: "Cantique des cantiques" },
+                { id: 66, question: "Quel livre commence par 'Ainsi dit Amos'?", answer: "Amos" },
+                { id: 67, question: "Quel prophète a consolé avec 'Une voix dans le désert'?", answer: "Ésaïe" },
+                { id: 68, question: "Quel livre raconte le siège de Jérusalem par Rome?", answer: "Jérémie" },
+                { id: 69, question: "Quel livre raconte l'histoire de Job?", answer: "Job" },
+                { id: 70, question: "Quel psaume dit 'Dieu est refuge et force'?", answer: "Psaume 46" },
+                { id: 71, question: "Où dit 'Réjouissez-vous toujours dans le Seigneur'?", answer: "Philippiens" },
+                { id: 72, question: "Quel livre dit 'Il y a un temps pour tout'?", answer: "Ecclésiaste" },
+                { id: 73, question: "Quel livre décrit la vision d'Ézéchiel?", answer: "Ézéchiel" },
+                { id: 74, question: "Quel livre raconte le retour de Babylone avec Esdras?", answer: "Esdras" },
+                { id: 75, question: "Quel livre parle de la restauration du mur?", answer: "Néhémie" },
+                { id: 76, question: "Quel livre raconte comment Esther a sauvé son peuple?", answer: "Esther" },
+                { id: 77, question: "Quel livre raconte la loyauté de Ruth?", answer: "Ruth" },
+                { id: 78, question: "Quel livre contient la biographie de Jésus par Luc?", answer: "Luc" },
+                { id: 79, question: "Où se trouve la prière du Notre Père?", answer: "Matthieu 6" },
+                { id: 80, question: "Quel prophète parle de l'effusion de l'Esprit?", answer: "Joël" },
+                { id: 81, question: "Quel livre prophétique n'a qu'un chapitre?", answer: "Abdias" },
+                { id: 82, question: "Quel prophète parle d'enfants comme instruments?", answer: "Michée" },
+                { id: 83, question: "Quel livre prophétique n'a que trois chapitres?", answer: "Nahum" },
+                { id: 84, question: "Où raconte-t-on qu'Élie a fui Jézabel?", answer: "1 Rois 19" },
+                { id: 85, question: "Quel livre explique la loi deutéronomique?", answer: "Deutéronome" },
+                { id: 86, question: "Quel livre suit Deutéronome?", answer: "Josué" },
+                { id: 87, question: "Quel est le dernier livre historique de l'AT?", answer: "Esther" },
+                { id: 88, question: "Quel livre ouvre le Nouveau Testament?", answer: "Matthieu" },
+                { id: 89, question: "Quel livre ferme le Nouveau Testament?", answer: "Apocalypse" },
+                { id: 90, question: "Qui considère-t-on comme auteur traditionnel de Matthieu?", answer: "Apôtre Matthieu" },
+                { id: 91, question: "Dans quels chapitres se trouve le Sermon sur la montagne?", answer: "Matthieu 5-7" },
+                { id: 92, question: "Qui a écrit Marc selon la tradition?", answer: "Marc, disciple de Paul et Pierre" },
+                { id: 93, question: "Quel livre décrit le travail des apôtres?", answer: "Actes" },
+                { id: 94, question: "Qui a écrit l'évangile de Luc?", answer: "Luc, médecin et historien" },
+                { id: 95, question: "Où se trouve le premier miracle selon Jean?", answer: "Jean 2 (noces de Cana)" },
+                { id: 96, question: "Quel apôtre a écrit le plus de lettres?", answer: "Paul" },
+                { id: 97, question: "Où se trouve la liste du fruit de l'Esprit?", answer: "Galates 5:22-23" },
+                { id: 98, question: "Quelle lettre commence par 'Paul, serviteur du Christ'?", answer: "Romains" },
+                { id: 99, question: "Qui a écrit la lettre de Jacques?", answer: "Jacques, frère de Jésus" },
+                { id: 100, question: "Dans quelle lettre Paul dit 'J'ai achevé la course'?", answer: "2 Timothée" },
+                { id: 101, question: "Qui a reçu la vision de l'Apocalypse?", answer: "Jean" },
+                { id: 102, question: "Où se trouve la parabole du fils prodigue?", answer: "Luc 15" },
+                { id: 103, question: "Quel livre retrace les voyages missionnaires de Paul?", answer: "Actes" },
+                { id: 104, question: "Où se trouve la conversation avec la Samaritaine?", answer: "Jean 4" },
+                { id: 105, question: "Combien de lettres Pierre a-t-il écrites?", answer: "Deux" },
+                { id: 106, question: "À qui Paul a-t-il écrit la lettre à Philémon?", answer: "Philémon" },
+                { id: 107, question: "Combien de lettres Paul a-t-il écrites à Timothée?", answer: "Deux" },
+                { id: 108, question: "Combien de lettres Paul a-t-il écrites aux Corinthiens?", answer: "Deux" },
+                { id: 109, question: "À quelle église a été écrite la lettre aux Philippiens?", answer: "Église de Philippes" },
+                { id: 110, question: "Quelle lettre commence par 'Dieu a parlé autrefois'?", answer: "Hébreux" },
+                { id: 111, question: "Quelles sont les lettres pastorales?", answer: "1 Timothée, 2 Timothée, Tite" },
+                { id: 112, question: "Dans quelle lettre discute-t-on souffrance et espérance?", answer: "1 Pierre" },
+                { id: 113, question: "Où Jésus dit-il 'Je suis la vraie vigne'?", answer: "Jean 15" },
+                { id: 114, question: "Où se trouve la prière du Notre Père dans Luc?", answer: "Luc 11" },
+                { id: 115, question: "Quels chapitres de l'Apocalypse parlent de sept églises?", answer: "Apocalypse 2-3" },
+                { id: 116, question: "Où sont les quatre êtres vivants avec des yeux?", answer: "Apocalypse 4" },
+                { id: 117, question: "Où Dieu demande-t-il 'Pourquoi me persécutes-tu?'", answer: "Actes 9" },
+                { id: 118, question: "Où Jésus dit-il 'Je suis la lumière du monde'?", answer: "Jean 8" },
+                { id: 119, question: "Où Paul et Silas ont-ils chanté en prison?", answer: "Actes 16" },
+                { id: 120, question: "Où se trouve la parabole du bon Samaritain?", answer: "Luc 10" },
+                { id: 121, question: "Où Paul dit-il 'Marchez selon l'Esprit'?", answer: "Galates 5" },
+                { id: 122, question: "Où Jésus dit-il 'Je suis le chemin'?", answer: "Jean 14" },
+                { id: 123, question: "Où se trouve le premier miracle à Cana?", answer: "Jean 2" },
+                { id: 124, question: "Où se trouve la Grande Commission?", answer: "Matthieu 28" },
+                { id: 125, question: "Où Jésus déclare-t-il 'Tout pouvoir m'a été donné'?", answer: "Matthieu 28:18" },
+                { id: 126, question: "Où Jean dit-il 'Dieu est amour'?", answer: "1 Jean 4:8" },
+                { id: 127, question: "Où se trouve la définition de la foi dans Hébreux?", answer: "Hébreux 11:1" },
+                { id: 128, question: "Où met-en garde contre les loups déguisés?", answer: "Matthieu 7:15" },
+                { id: 129, question: "Où annonce-t-on 'Il n'est pas ici, il est ressuscité'?", answer: "Matthieu 28:6" },
+                { id: 130, question: "Où Jésus dit-il 'Ta foi t'a sauvée'?", answer: "Luc 7:50" }
+            ],
+            ht: [
+                // LAS MISMAS 130 PREGUNTAS EN KREYÒL
+                { id: 1, question: "Ki non de poto tanp Salomon yo?", answer: "Jachin ('Li ap etabli') ak Boaz ('Nan li gen fòs la')" },
+                { id: 2, question: "Ki premye liv Bibla a?", answer: "Jenèz" },
+                { id: 3, question: "Ki non jaden kote Adan ak Èv te rete?", answer: "Jaden Eden" },
+                { id: 4, question: "Ki non batiman Noe a?", answer: "Ach Noe" },
+                { id: 5, question: "Ki ti bwa ki t ap boule san li pa fini kote Bondye pale ak Moyiz?", answer: "Ti bwa dife" },
+                { id: 6, question: "Ki lanmè ki te louvri pou kite Izrayèl yo pase?", answer: "Lanmè Wouj" },
+                { id: 7, question: "Ki non manje ki t ap tonbe nan syèl la nan dezè a?", answer: "Man" },
+                { id: 8, question: "Konbyen kòmandman Bondye te bay sou mòn Sinayi?", answer: "Dis kòmandman" },
+                { id: 9, question: "Ki vil ki te gen mi ki tonbe apre sèt jou?", answer: "Jeriko" },
+                { id: 10, question: "Ki moun ki bat Golyat ak yon wòch?", answer: "David" },
+                { id: 11, question: "Ki fanm Moab ki vin manman granmè wa David?", answer: "Rit" },
+                { id: 12, question: "Ki wa ki mande Bondye sajès?", answer: "Salomon" },
+                { id: 13, question: "Ki pwofèt ki fè dife desann nan syèl la sou Carmèl?", answer: "Eli" },
+                { id: 14, question: "Ki moun ki rete twa jou nan vant yon gwo pwason?", answer: "Jonas" },
+                { id: 15, question: "Nan ki evanjil Jan 3:16 ye?", answer: "Jan" },
+                { id: 16, question: "Nan ki vil Jezi te fèt?", answer: "Betleyèm" },
+                { id: 17, question: "Nan ki rivyè Jan Batisè a te batize moun?", answer: "Rivyè Jouden" },
+                { id: 18, question: "Ki disip ki mache sou dlo?", answer: "Pyè" },
+                { id: 19, question: "Ki moun Jezi leve nan lanmò apre kat jou?", answer: "Laza" },
+                { id: 20, question: "Ki kote yo kloure Jezi?", answer: "Golgota" },
+                { id: 21, question: "Sou ki mòn Jezi monte nan syèl la?", answer: "Mòn Oliv yo" },
+                { id: 22, question: "Ki jou Sentespri a desann?", answer: "Pentekòt" },
+                { id: 23, question: "Ki non Pòl te rele anvan konvèsyon li?", answer: "Saul" },
+                { id: 24, question: "Ki vèsè ki pi kout nan Bibla a?", answer: "Jezi kriye" },
+                { id: 25, question: "Ki moun ki te premye mati kretyen?", answer: "Etyèn" },
+                { id: 26, question: "Konbyen koude ach Noe a te gen nan longè?", answer: "300 koude" },
+                { id: 27, question: "Ki wa Samyèl te vire premye?", answer: "Saul" },
+                { id: 28, question: "Konbyen pitit gason Jakob te gen?", answer: "Douz" },
+                { id: 29, question: "Ki moun ki ranplase Jida Iskariyo?", answer: "Matyas" },
+                { id: 30, question: "Ki dènye mo Bibla a?", answer: "Amèn" },
+                { id: 31, question: "Kisa Emanyèl vle di?", answer: "Bondye ak nou" },
+                { id: 32, question: "Ki kote yo antere Abraham?", answer: "Gwòt Makpela" },
+                { id: 33, question: "Ki pwofèt ki wè vale zo yo ki chèch?", answer: "Ezekyèl" },
+                { id: 34, question: "Ki non frè jeyan Golyat la?", answer: "Lami" },
+                { id: 35, question: "Ki moun yo konsidere ki ekri Eglesyast la?", answer: "Salomon (Koelèt)" },
+                { id: 36, question: "Ki non pitit Abraham ak Aga?", answer: "Izmayèl" },
+                { id: 37, question: "Ki jij ki sèvi ak zo bourik?", answer: "Samson" },
+                { id: 38, question: "Konbyen ane Manase te renye?", answer: "55 ane" },
+                { id: 39, question: "Ki pwofèt yo pote nan syèl la nan yon cha dife?", answer: "Eli" },
+                { id: 40, question: "Ki kote kat chwal Apokalips yo ye?", answer: "Apokalips 6" },
+                { id: 41, question: "Ki evanjil ki rakonte dlo ki vin diven?", answer: "Jan" },
+                { id: 42, question: "Ki moun ki eksplike rèv Nebikadneza yo?", answer: "Danyèl" },
+                { id: 43, question: "Ki wa ki mouri nan Megido?", answer: "Jozyas" },
+                { id: 44, question: "Ki prèt ki touche ach la epi li mouri?", answer: "Iza" },
+                { id: 45, question: "Ki apòt ki wè bèt yo nan yon twal?", answer: "Pyè" },
+                { id: 46, question: "Ki moun ki ekri Som 23?", answer: "David" },
+                { id: 47, question: "Konbyen tribi yo depòte nan Asiri?", answer: "Dis" },
+                { id: 48, question: "Ki pwofèt ki pale sou yon moun yo pran nan yon gwòt?", answer: "Mike" },
+                { id: 49, question: "Ki moun ki ekri Ebre 11:1?", answer: "Otè ki pa konnen nan Ebre" },
+                { id: 50, question: "Ki zanj ki anonse bay Mari?", answer: "Gabriyèl" },
+                { id: 51, question: "Konbyen fwa sèpan an pale ak Èv?", answer: "Yon fwa" },
+                { id: 52, question: "Ki moun ki mande yon kè saj?", answer: "Salomon" },
+                { id: 53, question: "Ki pwofèt ki ekri yon chante 200 vèsè?", answer: "Debora" },
+                { id: 54, question: "Ki evanjilis yo ki mansyone parabòl semè a?", answer: "Matye, Mak ak Lik" },
+                { id: 55, question: "Ki premye mo nan Chante Debora a?", answer: "Shirah (Chante)" },
+                { id: 56, question: "Ki kote yo mansyone yon tanpèt nan fason pwezi?", answer: "Jòb 38" },
+                { id: 57, question: "Ki moun Jezi rele pitit loraj yo?", answer: "Jak ak Jan" },
+                { id: 58, question: "Ki moun ki bati mi Jerizalèm nan anba Atazèks?", answer: "Neemi" },
+                { id: 59, question: "Ki som ki pi long?", answer: "Som 119" },
+                { id: 60, question: "Ki moun ki ekri Galat?", answer: "Pòl" },
+                { id: 61, question: "Ki liv ki di 'Tout bagay pase, sèl Bondye ki rete'?", answer: "Eglesyast" },
+                { id: 62, question: "Ki moun ki ekri sou kat kreyati vivan yo?", answer: "Ezekyèl" },
+                { id: 63, question: "Ki moun ki kòmanse lekti lalwa nan piblik?", answer: "Esdras" },
+                { id: 64, question: "Ki liv ki se lamantasyon Jerizalèm?", answer: "Lamantasyon" },
+                { id: 65, question: "Ki liv lanmou Salomon an?", answer: "Kantik yo" },
+                { id: 66, question: "Ki liv ki kòmanse ak 'Se konsa Amos di'?", answer: "Amos" },
+                { id: 67, question: "Ki pwofèt ki ba konèy ak 'Yon vwa nan dezè a'?", answer: "Ezayi" },
+                { id: 68, question: "Ki liv ki rakonte syèj Jerizalèm nan pa Wòm?", answer: "Jeremi" },
+                { id: 69, question: "Ki liv ki rakonte istwa Jòb?", answer: "Jòb" },
+                { id: 70, question: "Ki som ki di 'Bondye se refij ak fòs'?", answer: "Som 46" },
+                { id: 71, question: "Ki kote ki di 'Rejwi nou toujou nan Senyè a'?", answer: "Filipyen" },
+                { id: 72, question: "Ki liv ki di 'Gen yon tan pou tout bagay'?", answer: "Eglesyast" },
+                { id: 73, question: "Ki liv ki dekri vizyon Ezekyèl la?", answer: "Ezekyèl" },
+                { id: 74, question: "Ki liv ki rakonte retou soti Babilòn ak Esdras?", answer: "Esdras" },
+                { id: 75, question: "Ki liv ki pale sou reparasyon mi a?", answer: "Neemi" },
+                { id: 76, question: "Ki liv ki rakonte kijan Estè sove pèp li?", answer: "Estè" },
+                { id: 77, question: "Ki liv ki rakonte fidelite Rit?", answer: "Rit" },
+                { id: 78, question: "Ki liv ki gen byografi Jezi pa Lik?", answer: "Lik" },
+                { id: 79, question: "Ki kote lapriyè 'Papa nou' an ye?", answer: "Matye 6" },
+                { id: 80, question: "Ki pwofèt ki pale sou vèsman Lespri a?", answer: "Jowèl" },
+                { id: 81, question: "Ki liv pwofètik ki gen yon sèl chapit?", answer: "Abdyas" },
+                { id: 82, question: "Ki pwofèt ki pale sou timoun kòm enstriman?", answer: "Mike" },
+                { id: 83, question: "Ki liv pwofètik ki gen sèlman twa chapit?", answer: "Naòm" },
+                { id: 84, question: "Ki kote yo rakonte Eli kouri kite Jezabèl?", answer: "1 Wa 19" },
+                { id: 85, question: "Ki liv ki eksplike lalwa deteronomik?", answer: "Deteronòm" },
+                { id: 86, question: "Ki liv ki vin apre Deteronòm?", answer: "Jozye" },
+                { id: 87, question: "Ki dènye liv istwa nan Ansyen Testaman?", answer: "Estè" },
+                { id: 88, question: "Ki liv ki ouvri Nouvo Testaman?", answer: "Matye" },
+                { id: 89, question: "Ki liv ki fèmen Nouvo Testaman?", answer: "Apokalips" },
+                { id: 90, question: "Ki moun yo konsidere kòm otè tradisyonèl Matye?", answer: "Apòt Matye" },
+                { id: 91, question: "Nan ki chapit Sèmon sou Mòn nan ye?", answer: "Matye 5-7" },
+                { id: 92, question: "Ki moun ki ekri Mak selon tradisyon?", answer: "Mak, disip Pòl ak Pyè" },
+                { id: 93, question: "Ki liv ki dekri travay apòt yo?", answer: "Travay" },
+                { id: 94, question: "Ki moun ki ekri evanjil Lik?", answer: "Lik, doktè ak istoryen" },
+                { id: 95, question: "Ki kote premye mirak selon Jan ye?", answer: "Jan 2 (mariage Kana)" },
+                { id: 96, question: "Ki apòt ki ekri pi plis lèt?", answer: "Pòl" },
+                { id: 97, question: "Ki kote lis fri Lespri a ye?", answer: "Galat 5:22-23" },
+                { id: 98, question: "Ki lèt ki kòmanse ak 'Pòl, sèvitè Kris'?", answer: "Womèn" },
+                { id: 99, question: "Ki moun ki ekri lèt Jak?", answer: "Jak, frè Jezi" },
+                { id: 100, question: "Nan ki lèt Pòl di 'Mwen fini kous la'?", answer: "2 Timote" },
+                { id: 101, question: "Ki moun ki resevwa vizyon Apokalips la?", answer: "Jan" },
+                { id: 102, question: "Ki kote parabòl pitit k ap gaspiye a ye?", answer: "Lik 15" },
+                { id: 103, question: "Ki liv ki trase vwayaj misyonè Pòl yo?", answer: "Travay" },
+                { id: 104, question: "Ki kote konvèsasyon ak fanm Samaritèn nan ye?", answer: "Jan 4" },
+                { id: 105, question: "Konbyen lèt Pyè ekri?", answer: "De" },
+                { id: 106, question: "Ki moun Pòl ekri lèt Filemon bay?", answer: "Filemon" },
+                { id: 107, question: "Konbyen lèt Pòl ekri bay Timote?", answer: "De" },
+                { id: 108, question: "Konbyen lèt Pòl ekri bay Korentyen yo?", answer: "De" },
+                { id: 109, question: "Ki legliz yo ekri lèt Filipyen an bay?", answer: "Legliz Filip" },
+                { id: 110, question: "Ki lèt ki kòmanse ak 'Bondye pale nan tan lontan'?", answer: "Ebre" },
+                { id: 111, question: "Ki lèt pastoral yo?", answer: "1 Timote, 2 Timote, Tit" },
+                { id: 112, question: "Nan ki lèt yo diskite soufrans ak espwa?", answer: "1 Pyè" },
+                { id: 113, question: "Ki kote Jezi di 'Mwen se rezen veritab la'?", answer: "Jan 15" },
+                { id: 114, question: "Ki kote lapriyè 'Papa nou' nan Lik ye?", answer: "Lik 11" },
+                { id: 115, question: "Ki chapit Apokalips yo ki pale sou sèt legliz?", answer: "Apokalips 2-3" },
+                { id: 116, question: "Ki kote kat kreyati vivan ak je yo ye?", answer: "Apokalips 4" },
+                { id: 117, question: "Ki kote Bondye mande 'Poukisa w ap pèsekite mwen'?", answer: "Travay 9" },
+                { id: 118, question: "Ki kote Jezi di 'Mwen se limyè lemonn'?", answer: "Jan 8" },
+                { id: 119, question: "Ki kote Pòl ak Silas chante nan prizon?", answer: "Travay 16" },
+                { id: 120, question: "Ki kote parabòl bon Samaritèn nan ye?", answer: "Lik 10" },
+                { id: 121, question: "Ki kote Pòl di 'Mache nan Lespri'?", answer: "Galat 5" },
+                { id: 122, question: "Ki kote Jezi di 'Mwen se chèmen an'?", answer: "Jan 14" },
+                { id: 123, question: "Ki kote premye mirak nan Kana a ye?", answer: "Jan 2" },
+                { id: 124, question: "Ki kote Gran Komisyon an ye?", answer: "Matye 28" },
+                { id: 125, question: "Ki kote Jezi deklare 'Yo ban mwen tout pouvwa'?", answer: "Matye 28:18" },
+                { id: 126, question: "Ki kote Jan di 'Bondye se lanmou'?", answer: "1 Jan 4:8" },
+                { id: 127, question: "Ki kote definisyon lafwa nan Ebre ye?", answer: "Ebre 11:1" },
+                { id: 128, question: "Ki kote yo avèti sou lou nan rad mouton?", answer: "Matye 7:15" },
+                { id: 129, question: "Ki kote yo anonse 'Li pa isit, li leve'?", answer: "Matye 28:6" },
+                { id: 130, question: "Ki kote Jezi di 'Lafwa ou sove ou'?", answer: "Lik 7:50" }
+            ]
+        };
+
+        // TRADUCCIONES DE TEXTOS DE LA INTERFAZ
+        const translations = {
+            es: {
+                welcomeTitle: "🎯 ¡DESAFÍO BÍBLICO ULTRA ! 🎯",
+                welcomeText: "Experimenta el quiz bíblico más avanzado jamás creado.<br>¡20 segundos por pregunta, efectos sonoros  y exactamente 130 preguntas!",
+                startGameBtn: "🚀 COMENZAR AVENTURA BÍBLICA 🚀",
+                selectQuestionText: "Selecciona un número de pregunta:",
+                startBtn: "⏰ INICIAR",
+                showAnswerBtn: "👁️ VER RESPUESTA",
+                newQuestionBtn: "🔄 NUEVA PREGUNTA",
+                alarmText: "⏰ ¡TIEMPO AGOTADO! ⏰",
+                alarmSubtext: "Se acabó el tiempo"
+            },
+            fr: {
+                welcomeTitle: "🎯 DÉFI BIBLIQUE ULTRA  ! 🎯",
+                welcomeText: "Vivez le quiz biblique le plus avancé jamais créé.<br>20 secondes par question, effets sonores  et exactement 130 questions !",
+                startGameBtn: "🚀 COMMENCER L'AVENTURE BIBLIQUE 🚀",
+                selectQuestionText: "Sélectionnez un numéro de question :",
+                startBtn: "⏰ COMMENCER",
+                showAnswerBtn: "👁️ VOIR RÉPONSE",
+                newQuestionBtn: "🔄 NOUVELLE QUESTION",
+                alarmText: "⏰ TEMPS ÉCOULÉ ! ⏰",
+                alarmSubtext: "Le temps est écoulé"
+            },
+            ht: {
+                welcomeTitle: "🎯 DEFI BIBLIK ULTRA  ! 🎯",
+                welcomeText: "Viv quiz biblik ki pi avanse yo jamn kreye.<br>20 segonn pou chak kesyon, efè son  ak egzatèman 130 kesyon !",
+                startGameBtn: "🚀 KÒMANSE AVENTURE BIBLIK LA 🚀",
+                selectQuestionText: "Chwazi yon nimewo kesyon :",
+                startBtn: "⏰ KÒMANSE",
+                showAnswerBtn: "👁️ GADE REPONS",
+                newQuestionBtn: "🔄 NOUVO KESYON",
+                alarmText: "⏰ TAN AN FINI ! ⏰",
+                alarmSubtext: "Tan an fini nèt"
+            }
+        };
+
+        // VARIABLES GLOBALES
+        let currentLanguage = 'es';
+        let currentQuestion = null;
+        let timer = null;
+        let timeLeft = 20;
+        let usedQuestions = new Set();
+
+        // FUNCIONES PRINCIPALES
+        function createStarfield() {
+            const starfield = document.getElementById('starfield');
+            starfield.innerHTML = '';
+            
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starfield.appendChild(star);
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            const texts = translations[lang];
+            document.getElementById('welcomeTitle').innerHTML = texts.welcomeTitle;
+            document.getElementById('welcomeText').innerHTML = texts.welcomeText;
+            document.getElementById('startGameBtn').innerHTML = texts.startGameBtn;
+            document.getElementById('selectQuestionText').textContent = texts.selectQuestionText;
+            document.getElementById('startBtn').innerHTML = texts.startBtn;
+            document.getElementById('showAnswerBtn').innerHTML = texts.showAnswerBtn;
+            document.getElementById('newQuestionBtn').innerHTML = texts.newQuestionBtn;
+document.getElementById('alarmText').innerHTML = texts.alarmText;
+            document.getElementById('alarmSubtext').textContent = texts.alarmSubtext;
+            
+            updateQuestionSelector();
+        }
+
+        function startGame() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            createQuestionSelector();
+            soundSystem.playSuccess();
+        }
+
+        function createQuestionSelector() {
+            const selector = document.getElementById('questionSelector');
+            selector.innerHTML = '';
+            
+            for (let i = 1; i <= 130; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'number-btn';
+                btn.textContent = i;
+                btn.onclick = () => selectQuestion(i);
+                
+                if (usedQuestions.has(i)) {
+                    btn.classList.add('used');
+                }
+                
+                selector.appendChild(btn);
+            }
+        }
+
+        function updateQuestionSelector() {
+            const selector = document.getElementById('questionSelector');
+            if (selector.children.length === 0) return;
+            
+            Array.from(selector.children).forEach((btn, index) => {
+                const questionId = index + 1;
+                if (usedQuestions.has(questionId)) {
+                    btn.classList.add('used');
+                } else {
+                    btn.classList.remove('used');
+                }
+            });
+        }
+
+        function selectQuestion(id) {
+            if (usedQuestions.has(id)) {
+                soundSystem.playWarning();
+                return;
+            }
+            
+            currentQuestion = questionsDatabase[currentLanguage].find(q => q.id === id);
+            if (!currentQuestion) return;
+            
+            document.getElementById('questionText').textContent = currentQuestion.question;
+            document.getElementById('questionDisplay').style.display = 'block';
+            document.getElementById('answerContainer').style.display = 'none';
+            
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('showAnswerBtn').style.display = 'none';
+            document.getElementById('newQuestionBtn').style.display = 'none';
+            
+            resetTimer();
+            soundSystem.playTick();
+            
+            // Marcar pregunta como usada
+            usedQuestions.add(id);
+            updateQuestionSelector();
+            
+            // Crear efectos visuales de confeti
+            createConfettiEffect();
+        }
+
+        function createConfettiEffect() {
+            const container = document.getElementById('floatingIcons');
+            container.innerHTML = '';
+            
+            const icons = ['📖', '✨', '🙏', '⭐', '💫', '🕊️', '💎', '🌟'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = icons[Math.floor(Math.random() * icons.length)];
+                confetti.style.position = 'absolute';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = '2rem';
+                confetti.style.opacity = '0.8';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = `confettiFall ${3 + Math.random() * 2}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 5000);
+            }
+        }
+
+        function startTimer() {
+            if (timer) clearInterval(timer);
+            
+            timeLeft = 20;
+            document.getElementById('timer').textContent = timeLeft;
+            document.getElementById('timer').classList.remove('warning');
+            document.getElementById('timerCircle').classList.remove('warning');
+            document.getElementById('timerCircle').classList.add('running');
+            
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('showAnswerBtn').style.display = 'inline-block';
+            
+            soundSystem.playTick();
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                // Actualizar barra de progreso
+                const progress = ((20 - timeLeft) / 20) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                
+                // Efectos de advertencia
+                if (timeLeft <= 5) {
+                    document.getElementById('timer').classList.add('warning');
+                    document.getElementById('timerCircle').classList.add('warning');
+                    soundSystem.playWarning();
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    showTimeUpAlarm();
+                    document.getElementById('timerCircle').classList.remove('running');
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            if (timer) clearInterval(timer);
+            timeLeft = 20;
+            document.getElementById('timer').textContent = timeLeft;
+            document.getElementById('timer').classList.remove('warning');
+            document.getElementById('timerCircle').classList.remove('running', 'warning');
+            document.getElementById('progressFill').style.width = '0%';
+        }
+
+        function showTimeUpAlarm() {
+            document.getElementById('alarmOverlay').style.display = 'flex';
+            soundSystem.playAlarm();
+            
+            // Auto-ocultar después de 3 segundos
+            setTimeout(() => {
+                document.getElementById('alarmOverlay').style.display = 'none';
+                document.getElementById('showAnswerBtn').style.display = 'inline-block';
+                document.getElementById('newQuestionBtn').style.display = 'inline-block';
+            }, 3000);
+        }
+
+        function showAnswer() {
+            if (timer) clearInterval(timer);
+            
+            document.getElementById('answerText').textContent = currentQuestion.answer;
+            document.getElementById('answerContainer').style.display = 'block';
+            document.getElementById('showAnswerBtn').style.display = 'none';
+            document.getElementById('newQuestionBtn').style.display = 'inline-block';
+            document.getElementById('timerCircle').classList.remove('running', 'warning');
+            
+            soundSystem.playSuccess();
+            
+            // Crear efectos especiales al mostrar respuesta
+            createAnswerEffects();
+        }
+
+        function createAnswerEffects() {
+            const answerContainer = document.getElementById('answerContainer');
+            
+            // Efecto de brillo temporal
+            answerContainer.style.animation = 'pulse 0.5s ease-in-out';
+            
+            setTimeout(() => {
+                answerContainer.style.animation = '';
+            }, 500);
+            
+            // Crear partículas de celebración
+            createCelebrationParticles();
+        }
+
+        function createCelebrationParticles() {
+            const container = document.getElementById('floatingIcons');
+            const celebrationIcons = ['🎉', '🎊', '✨', '💫', '🌟', '⭐', '🙌', '👏'];
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = celebrationIcons[Math.floor(Math.random() * celebrationIcons.length)];
+                particle.style.position = 'absolute';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                particle.style.opacity = '0';
+                particle.style.pointerEvents = 'none';
+                particle.style.animation = `celebrationFloat ${2 + Math.random()}s ease-out forwards`;
+                particle.style.animationDelay = Math.random() * 0.5 + 's';
+                container.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 3000);
+            }
+        }
+
+        function selectNewQuestion() {
+            document.getElementById('questionDisplay').style.display = 'none';
+            document.getElementById('answerContainer').style.display = 'none';
+            resetTimer();
+            soundSystem.playTick();
+            
+            // Verificar si quedan preguntas disponibles
+            if (usedQuestions.size >= 130) {
+                showGameCompletionMessage();
+            }
+        }
+
+        function showGameCompletionMessage() {
+            const gameScreen = document.getElementById('gameScreen');
+            gameScreen.innerHTML = `
+                <div style="text-align: center; padding: 4rem; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 30px; color: white;">
+                    <h2 style="font-size: 3rem; margin-bottom: 2rem; animation: pulse 2s infinite;">
+                        🎊 ¡FELICITACIONES! 🎊
+                    </h2>
+                    <p style="font-size: 1.5rem; margin-bottom: 2rem;">
+                        ¡Has completado todas las 130 preguntas del Quiz Bíblico !
+                    </p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 20px; margin: 2rem 0;">
+                        <h3 style="margin-bottom: 1rem;">📊 Estadísticas Finales:</h3>
+                        <p>✅ Preguntas completadas: ${usedQuestions.size}/130</p>
+                        <p>🌍 Idioma utilizado: ${currentLanguage === 'es' ? 'Español' : currentLanguage === 'fr' ? 'Français' : 'Kreyòl'}</p>
+                        <p>⭐ Nivel alcanzado: ¡MAESTRO BÍBLICO SUPREMO!</p>
+                    </div>
+                    <button class="btn" onclick="resetGame()" style="margin: 1rem;">
+                        🔄 REINICIAR JUEGO
+                    </button>
+                    <button class="btn secondary" onclick="returnToWelcome()" style="margin: 1rem;">
+                        🏠 VOLVER AL INICIO
+                    </button>
+                </div>
+            `;
+            
+            soundSystem.playSuccess();
+            createMassiveConfettiEffect();
+        }
+
+        function createMassiveConfettiEffect() {
+            const container = document.getElementById('floatingIcons');
+            const icons = ['🎉', '🎊', '✨', '💫', '🌟', '⭐', '🙌', '👏', '🏆', '👑', '💎', '🔥'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = icons[Math.floor(Math.random() * icons.length)];
+                confetti.style.position = 'absolute';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = (2 + Math.random() * 2) + 'rem';
+                confetti.style.opacity = '0.9';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = `confettiFall ${4 + Math.random() * 3}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 8000);
+            }
+        }
+
+        function resetGame() {
+            usedQuestions.clear();
+            currentQuestion = null;
+            resetTimer();
+            document.getElementById('gameScreen').innerHTML = `
+                <h3 id="selectQuestionText" style="text-align: center; color: #667eea; margin-bottom: 1rem; font-size: 1.5rem;">Selecciona un número de pregunta:</h3>
+                <div class="question-selector" id="questionSelector"></div>
+                
+                <div id="questionDisplay" style="display: none;">
+                    <div class="question-container">
+                        <div class="question-text" id="questionText"></div>
+                    </div>
+                    
+                    <div class="timer-container">
+                        <div class="timer-circle" id="timerCircle">
+                            <div class="timer-inner">
+                                <div class="timer" id="timer">20</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn" id="startBtn" onclick="startTimer()">⏰ INICIAR</button>
+                        <button class="btn secondary" id="showAnswerBtn" onclick="showAnswer()" style="display: none;">👁️ VER RESPUESTA</button>
+                        <button class="btn" id="newQuestionBtn" onclick="selectNewQuestion()" style="display: none;">🔄 NUEVA PREGUNTA</button>
+                    </div>
+                    
+                    <div class="answer-container" id="answerContainer" style="display: none;">
+                        <div class="answer-text" id="answerText"></div>
+                    </div>
+                </div>
+            `;
+            
+            createQuestionSelector();
+            setLanguage(currentLanguage); // Restaurar textos en el idioma actual
+            soundSystem.playSuccess();
+        }
+
+        function returnToWelcome() {
+            usedQuestions.clear();
+            currentQuestion = null;
+            resetTimer();
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            
+            // Restaurar contenido original del game screen
+            resetGame();
+            document.getElementById('gameScreen').style.display = 'none';
+            
+            soundSystem.playTick();
+        }
+
+        function toggleSound() {
+            const btn = document.getElementById('volumeBtn');
+            const enabled = soundSystem.toggle();
+            btn.textContent = enabled ? '🔊' : '🔇';
+            btn.title = enabled ? 'Silenciar sonidos' : 'Activar sonidos';
+        }
+
+        // FUNCIONES DE EFECTOS VISUALES AVANZADOS
+        function createShootingStars() {
+            const starfield = document.getElementById('starfield');
+            
+            setInterval(() => {
+                if (Math.random() < 0.1) { // 10% de probabilidad cada segundo
+                    const shootingStar = document.createElement('div');
+                    shootingStar.className = 'shooting-star';
+                    shootingStar.style.left = Math.random() * 100 + '%';
+                    shootingStar.style.top = Math.random() * 50 + '%';
+                    starfield.appendChild(shootingStar);
+                    
+                    setTimeout(() => {
+                        if (shootingStar.parentNode) {
+                            shootingStar.parentNode.removeChild(shootingStar);
+                        }
+                    }, 3000);
+                }
+            }, 1000);
+        }
+
+        function createFloatingIcons() {
+            const container = document.getElementById('floatingIcons');
+            const icons = ['📖', '✝️', '🕊️', '⭐', '💫', '🌟'];
+            
+            setInterval(() => {
+                if (Math.random() < 0.3) {
+                    const icon = document.createElement('div');
+                    icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+                    icon.style.position = 'absolute';
+                    icon.style.left = Math.random() * 100 + '%';
+                    icon.style.top = '100%';
+                    icon.style.fontSize = (1 + Math.random()) + 'rem';
+                    icon.style.opacity = '0.3';
+                    icon.style.pointerEvents = 'none';
+                    icon.style.animation = `floatUp ${8 + Math.random() * 4}s linear forwards`;
+                    container.appendChild(icon);
+                    
+                    setTimeout(() => {
+                        if (icon.parentNode) {
+                            icon.parentNode.removeChild(icon);
+                        }
+                    }, 12000);
+                }
+            }, 2000);
+        }
+
+        // SISTEMA DE ESTADÍSTICAS AVANZADO
+        class StatisticsSystem {
+            constructor() {
+                this.stats = {
+                    questionsAnswered: 0,
+                    timeoutsCount: 0,
+                    averageResponseTime: 0,
+                    languagesUsed: new Set(),
+                    sessionStartTime: new Date(),
+                    fastestResponse: null,
+                    slowestResponse: null
+                };
+            }
+
+            recordQuestionAnswered(responseTime) {
+                this.stats.questionsAnswered++;
+                
+                if (!this.stats.fastestResponse || responseTime < this.stats.fastestResponse) {
+                    this.stats.fastestResponse = responseTime;
+                }
+                
+                if (!this.stats.slowestResponse || responseTime > this.stats.slowestResponse) {
+                    this.stats.slowestResponse = responseTime;
+                }
+                
+                this.updateAverageResponseTime(responseTime);
+            }
+
+            recordTimeout() {
+                this.stats.timeoutsCount++;
+            }
+
+            recordLanguageChange(language) {
+                this.stats.languagesUsed.add(language);
+            }
+
+            updateAverageResponseTime(newTime) {
+                const total = this.stats.averageResponseTime * (this.stats.questionsAnswered - 1) + newTime;
+                this.stats.averageResponseTime = total / this.stats.questionsAnswered;
+            }
+
+            getSessionDuration() {
+                return new Date() - this.stats.sessionStartTime;
+            }
+
+            generateReport() {
+                const duration = this.getSessionDuration();
+                const hours = Math.floor(duration / (1000 * 60 * 60));
+                const minutes = Math.floor((duration % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((duration % (1000 * 60)) / 1000);
+                
+                return {
+                    questionsAnswered: this.stats.questionsAnswered,
+                    timeoutsCount: this.stats.timeoutsCount,
+                    averageResponseTime: Math.round(this.stats.averageResponseTime * 100) / 100,
+                    languagesUsed: Array.from(this.stats.languagesUsed),
+                    sessionDuration: `${hours}h ${minutes}m ${seconds}s`,
+                    fastestResponse: this.stats.fastestResponse,
+                    slowestResponse: this.stats.slowestResponse,
+                    completionPercentage: Math.round((this.stats.questionsAnswered / 130) * 100)
+                };
+            }
+
+            reset() {
+                this.stats = {
+                    questionsAnswered: 0,
+                    timeoutsCount: 0,
+                    averageResponseTime: 0,
+                    languagesUsed: new Set(),
+                    sessionStartTime: new Date(),
+                    fastestResponse: null,
+                    slowestResponse: null
+                };
+            }
+        }
+
+        const statsSystem = new StatisticsSystem();
+
+        // SISTEMA DE LOGROS Y ACHIEVEMENTS
+        class AchievementSystem {
+            constructor() {
+                this.achievements = {
+                    firstQuestion: { unlocked: false, name: "🎯 Primera Pregunta", description: "Respondiste tu primera pregunta" },
+                    speedDemon: { unlocked: false, name: "⚡ Demonio de Velocidad", description: "Respondiste en menos de 5 segundos" },
+                    polyglot: { unlocked: false, name: "🌍 Políglota", description: "Usaste los 3 idiomas" },
+                    endurance: { unlocked: false, name: "💪 Resistencia", description: "Respondiste 25 preguntas seguidas" },
+                    perfectTiming: { unlocked: false, name: "⏰ Timing Perfecto", description: "Respondiste exactamente en el segundo 10" },
+                    bibleScholar: { unlocked: false, name: "📚 Erudito Bíblico", description: "Completaste 50 preguntas" },
+                    masterOfScripture: { unlocked: false, name: "👑 Maestro de las Escrituras", description: "Completaste todas las 130 preguntas" },
+                    timeoutSurvivor: { unlocked: false, name: "🔥 Superviviente del Tiempo", description: "Sobreviviste 10 timeouts" },
+                    languageMaster: { unlocked: false, name: "🗣️ Maestro de Idiomas", description: "Respondiste 10 preguntas en cada idioma" },
+                    nightOwl: { unlocked: false, name: "🦉 Búho Nocturno", description: "Jugaste después de medianoche" }
+                };
+            }
+
+            checkAchievements(context) {
+                const newAchievements = [];
+
+                // Primera pregunta
+                if (!this.achievements.firstQuestion.unlocked && context.questionsAnswered >= 1) {
+                    this.achievements.firstQuestion.unlocked = true;
+                    newAchievements.push(this.achievements.firstQuestion);
+                }
+
+                // Demonio de velocidad
+                if (!this.achievements.speedDemon.unlocked && context.responseTime && context.responseTime < 5) {
+                    this.achievements.speedDemon.unlocked = true;
+                    newAchievements.push(this.achievements.speedDemon);
+                }
+
+                // Políglota
+                if (!this.achievements.polyglot.unlocked && context.languagesUsed && context.languagesUsed.length >= 3) {
+                    this.achievements.polyglot.unlocked = true;
+                    newAchievements.push(this.achievements.polyglot);
+                }
+
+                // Erudito bíblico
+                if (!this.achievements.bibleScholar.unlocked && context.questionsAnswered >= 50) {
+                    this.achievements.bibleScholar.unlocked = true;
+                    newAchievements.push(this.achievements.bibleScholar);
+                }
+
+                // Maestro de las escrituras
+                if (!this.achievements.masterOfScripture.unlocked && context.questionsAnswered >= 130) {
+                    this.achievements.masterOfScripture.unlocked = true;
+                    newAchievements.push(this.achievements.masterOfScripture);
+                }
+
+                // Mostrar nuevos logros
+                newAchievements.forEach(achievement => {
+                    this.showAchievementNotification(achievement);
+                });
+
+                return newAchievements;
+            }
+
+            showAchievementNotification(achievement) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(45deg, #ffd700, #ffed4e);
+                    color: #333;
+                    padding: 1rem 1.5rem;
+                    border-radius: 15px;
+                    font-weight: bold;
+                    font-size: 1.1rem;
+                    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+                    z-index: 3000;
+                    animation: slideInRight 0.5s ease-out forwards, fadeOut 0.5s ease-in 3s forwards;
+                    max-width: 300px;
+                    border: 3px solid #fff;
+                `;
+                
+                notification.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                        <div style="font-weight: 900; margin-bottom: 0.3rem;">¡LOGRO DESBLOQUEADO!</div>
+                        <div style="font-size: 1rem; color: #555;">${achievement.name}</div>
+                        <div style="font-size: 0.8rem; color: #777; margin-top: 0.3rem;">${achievement.description}</div>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+                soundSystem.playSuccess();
+
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 4000);
+            }
+
+            getUnlockedAchievements() {
+                return Object.values(this.achievements).filter(a => a.unlocked);
+            }
+
+            reset() {
+                Object.keys(this.achievements).forEach(key => {
+                    this.achievements[key].unlocked = false;
+                });
+            }
+        }
+
+        const achievementSystem = new AchievementSystem();
+
+        // ANIMACIONES CSS ADICIONALES
+        const additionalStyles = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+
+            @keyframes celebrationFloat {
+                0% { 
+                    opacity: 0; 
+                    transform: translateY(0) rotate(0deg) scale(0.5); 
+                }
+                50% { 
+                    opacity: 1; 
+                    transform: translateY(-50px) rotate(180deg) scale(1.2); 
+                }
+                100% { 
+                    opacity: 0; 
+                    transform: translateY(-100px) rotate(360deg) scale(0.8); 
+                }
+            }
+
+            @keyframes floatUp {
+                from { 
+                    transform: translateY(0) rotate(0deg); 
+                    opacity: 0.3; 
+                }
+                to { 
+                    transform: translateY(-100vh) rotate(360deg); 
+                    opacity: 0; 
+                }
+            }
+
+            .achievement-badge {
+                display: inline-block;
+                background: linear-gradient(45deg, #ffd700, #ffed4e);
+                color: #333;
+                padding: 0.3rem 0.8rem;
+                border-radius: 20px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin: 0.2rem;
+                box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+            }
+        `;
+
+        // Inyectar estilos adicionales
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = additionalStyles;
+        document.head.appendChild(styleSheet);
+
+        // SISTEMA DE LOCALIZACIÓN AVANZADO
+        function getLocalizedStats() {
+            const report = statsSystem.generateReport();
+            const texts = {
+                es: {
+                    questionsAnswered: "Preguntas respondidas",
+                    timeouts: "Tiempos agotados",
+                    averageTime: "Tiempo promedio",
+                    languages: "Idiomas usados",
+                    session: "Duración de sesión",
+                    completion: "Porcentaje completado"
+                },
+                fr: {
+                    questionsAnswered: "Questions répondues",
+                    timeouts: "Temps écoulés",
+                    averageTime: "Temps moyen",
+                    languages: "Langues utilisées",
+                    session: "Durée de session",
+                    completion: "Pourcentage complété"
+                },
+                ht: {
+                    questionsAnswered: "Kesyon yo reponn",
+                    timeouts: "Tan ki fini",
+                    averageTime: "Tan mwayen",
+                    languages: "Lang yo itilize",
+                    session: "Dire sesyon",
+                    completion: "Pousantaj ki fini"
+                }
+            };
+
+            return {
+                report,
+                labels: texts[currentLanguage]
+            };
+        }
+
+        // INICIALIZACIÓN COMPLETA
+        function initializeApp() {
+            createStarfield();
+            createShootingStars();
+            createFloatingIcons();
+            
+            // Registrar cambio de idioma inicial
+            statsSystem.recordLanguageChange(currentLanguage);
+            
+            // Configurar eventos de teclado para accesibilidad
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (document.getElementById('alarmOverlay').style.display === 'flex') {
+                        document.getElementById('alarmOverlay').style.display = 'none';
+                    }
+                }
+                
+                if (e.key === 'Enter' && document.getElementById('startBtn').style.display !== 'none') {
+                    startTimer();
+                }
+                
+                if (e.key === ' ' && document.getElementById('showAnswerBtn').style.display !== 'none') {
+                    e.preventDefault();
+                    showAnswer();
+                }
+            });
+
+            // Configurar responsive design adicional
+            window.addEventListener('resize', function() {
+                adjustLayoutForScreen();
+            });
+
+            // Inicializar con efectos
+            setTimeout(() => {
+                document.querySelector('.header').style.transform = 'translateY(0)';
+                document.querySelector('.welcome-screen').style.transform = 'scale(1)';
+            }, 500);
+        }
+
+        function adjustLayoutForScreen() {
+            const isMobile = window.innerWidth <= 768;
+            const questionSelector = document.getElementById('questionSelector');
+            
+            if (questionSelector && isMobile) {
+                questionSelector.style.gridTemplateColumns = 'repeat(auto-fit, minmax(50px, 1fr))';
+            } else if (questionSelector) {
+                questionSelector.style.gridTemplateColumns = 'repeat(auto-fit, minmax(70px, 1fr))';
+            }
+        }
+
+        // FUNCIONES ADICIONALES DE INTERACTIVIDAD
+        function showStatsModal() {
+            const { report, labels } = getLocalizedStats();
+            const achievements = achievementSystem.getUnlockedAchievements();
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 4000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 20px; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+                    <h2 style="text-align: center; color: #667eea; margin-bottom: 1.5rem;">📊 Estadísticas y Logros</h2>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #333; margin-bottom: 1rem;">📈 Estadísticas:</h3>
+                        <p><strong>${labels.questionsAnswered}:</strong> ${report.questionsAnswered}/130</p>
+                        <p><strong>${labels.completion}:</strong> ${report.completionPercentage}%</p>
+                        <p><strong>${labels.timeouts}:</strong> ${report.timeoutsCount}</p>
+                        <p><strong>${labels.averageTime}:</strong> ${report.averageResponseTime}s</p>
+                        <p><strong>${labels.session}:</strong> ${report.sessionDuration}</p>
+                        <p><strong>${labels.languages}:</strong> ${report.languagesUsed.join(', ')}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #333; margin-bottom: 1rem;">🏆 Logros Desbloqueados:</h3>
+                        <div>
+                            ${achievements.length > 0 ? 
+                                achievements.map(a => `<span class="achievement-badge">${a.name}</span>`).join('') :
+                                '<p style="color: #999; font-style: italic;">Aún no has desbloqueado ningún logro.</p>'
+                            }
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <button class="btn" onclick="this.parentElement.parentElement.parentElement.remove()">
+                            ✖️ Cerrar
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Cerrar al hacer clic fuera del modal
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Agregar botón de estadísticas
+        function addStatsButton() {
+            const statsBtn = document.createElement('button');
+            statsBtn.innerHTML = '📊';
+            statsBtn.className = 'volume-btn';
+            statsBtn.style.top = '90px';
+            statsBtn.style.right = '20px';
+            statsBtn.title = 'Ver estadísticas y logros';
+            statsBtn.onclick = showStatsModal;
+            document.body.appendChild(statsBtn);
+        }
+
+        // EVENTOS FINALES E INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            addStatsButton();
+            
+            // Mostrar mensaje de bienvenida mejorado
+            setTimeout(() => {
+                console.log('🎮 Quiz Bíblico  2025 - Totalmente Cargado');
+                console.log('📚 130 preguntas en 3 idiomas');
+                console.log('🎵 Sistema de sonido avanzado');
+                console.log('🏆 Sistema de logros incluido');
+                console.log('📊 Estadísticas en tiempo real');
+                console.log('⭐ ¡Disfruta tu experiencia bíblica !');
+            }, 1000);
+        });
+
+        // EASTER EGG: Código Konami
+        let konamiCode = [];
+        const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // ↑↑↓↓←→←→BA
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konami.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join(',') === konami.join(',')) {
+                unlockEasterEgg();
+                konamiCode = [];
+            }
+        });
+
+        function unlockEasterEgg() {
+            const easterEgg = document.createElement('div');
+            easterEgg.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, #ff6b6b, #ffd700, #4ecdc4, #45b7d1);
+                color: white;
+                padding: 2rem;
+                border-radius: 20px;
+                text-align: center;
+                font-size: 1.2rem;
+                font-weight: bold;
+                z-index: 5000;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+                animation: pulse 1s infinite, rainbowGlow 2s infinite;
+            `;
+            
+            easterEgg.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎊🎮🎊</div>
+                <h2>¡CÓDIGO KONAMI ACTIVADO!</h2>
+                <p>🌟 Modo Desarrollador Desbloqueado 🌟</p>
+                <p>¡Has encontrado el Easter Egg secreto!</p>
+                <button class="btn" onclick="this.parentElement.remove()" style="margin-top: 1rem;">
+                    ✨ ¡Increíble! ✨
+                </button>
+            `;
+            
+            document.body.appendChild(easterEgg);
+            soundSystem.playSuccess();
+            
+            // Crear efecto especial masivo
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createCelebrationParticles();
+                }, i * 50);
+            }
+            
+            // Auto-remover después de 10 segundos
+            setTimeout(() => {
+                if (easterEgg.parentNode) {
+                    easterEgg.remove();
+                }
+            }, 10000);
+        }
+
+        // EXPORTAR FUNCIONES GLOBALES NECESARIAS
+        window.setLanguage = setLanguage;
+        window.startGame = startGame;
+        window.selectQuestion = selectQuestion;
+        window.startTimer = startTimer;
+        window.showAnswer = showAnswer;
+        window.selectNewQuestion = selectNewQuestion;
+        window.toggleSound = toggleSound;
+        window.resetGame = resetGame;
+        window.returnToWelcome = returnToWelcome;
+
+        // ÚLTIMO MENSAJE DE INICIALIZACIÓN
+        console.log('🚀 Sistema Quiz Bíblico  completamente inicializado');
+        console.log('💡 Tip: Prueba el código Konami para una sorpresa especial!');
+    </script>
+</body>
+</html>

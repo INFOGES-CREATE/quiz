@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Concurso Bíblico 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 3px solid #ffd700;
+        }
+
+        .church-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #fff, #ffd700);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+        }
+
+        .section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-card.femmes {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .team-card.hommes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .team-card.jeunes {
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+        }
+
+        .team-card.eliminated {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            opacity: 0.6;
+        }
+
+        .team-card.winner {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            border: 3px solid #fff;
+            animation: winnerGlow 2s infinite;
+        }
+
+        @keyframes winnerGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 15px 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .team-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .members-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .members-list li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .team-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .match-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(255, 215, 0, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .match-date {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .match-stage {
+            background: #ffd700;
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .match-vs {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .team-match {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .team-match.winner {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .team-match.loser {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .vs-divider {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            font-weight: 700;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .score-input {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .score-group {
+            text-align: center;
+        }
+
+        .score-group input {
+            width: 80px;
+            padding: 0.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .score-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .match-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn.danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .calendar-day {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #667eea;
+        }
+
+        .day-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .matches-list {
+            list-style: none;
+        }
+
+        .match-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .match-item.completed {
+            border-left-color: #ffd700;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+        }
+
+        .match-item.pending {
+            border-left-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da, #fdcbcb);
+        }
+
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .standings-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .standings-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .standings-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .position {
+            background: #ffd700;
+            color: #333;
+            padding: 0.3rem 0.6rem;
+            border-radius: 50%;
+            font-weight: 700;
+            text-align: center;
+            min-width: 30px;
+        }
+
+        .tournament-bracket {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+        }
+
+        .bracket-round {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .bracket-match {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ddd;
+            min-width: 200px;
+        }
+
+        .bracket-match.completed {
+            border-color: #28a745;
+        }
+
+        .bracket-team {
+            padding: 0.5rem;
+            margin: 0.2rem 0;
+            border-radius: 5px;
+            background: #f8f9fa;
+        }
+
+        .bracket-team.winner {
+            background: #d4edda;
+            font-weight: 700;
+        }
+
+        .round-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #667eea;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-description {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .church-name {
+                font-size: 1.8rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .match-vs {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .vs-divider {
+                order: 2;
+                margin: 1rem 0;
+            }
+        }
+
+        .export-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .export-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            z-index: 2000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="church-name">🏛️ IGLESIA DE LOS ELEGIDOS 🏛️</div>
+            <div class="title">Sistema de Gestión - Concurso Bíblico 2025</div>
+            <p style="opacity: 0.8; margin-top: 1rem;">
+                Organizador: PETERLY BRENORD | Agosto 2025
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('equipos')">👥 Equipos</button>
+            <button class="nav-btn" onclick="showSection('calendario')">📅 Calendario</button>
+            <button class="nav-btn" onclick="showSection('partidos')">⚽ Partidos</button>
+            <button class="nav-btn" onclick="showSection('eliminatorias')">🏆 Eliminatorias</button>
+            <button class="nav-btn" onclick="showSection('estadisticas')">📊 Estadísticas</button>
+            <button class="nav-btn" onclick="showSection('configuracion')">⚙️ Configuración</button>
+        </div>
+
+        <!-- Sección Equipos -->
+        <div id="equipos" class="section active">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">👥 Gestión de Equipos</h2>
+            
+            <div class="teams-grid" id="teamsGrid">
+                <!-- Los equipos se cargarán aquí dinámicamente -->
+            </div>
+
+            <div class="export-section">
+                <h3>📋 Resumen de Equipos</h3>
+                <p>Total de equipos: <span id="totalTeams">12</span> | Activos: <span id="activeTeams">12</span> | Eliminados: <span id="eliminatedTeams">0</span></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="tournamentProgress" style="width: 0%"></div>
+                </div>
+                <p>Progreso del torneo: <span id="progressText">0%</span></p>
+            </div>
+        </div>
+
+        <!-- Sección Calendario -->
+        <div id="calendario" class="section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">📅 Calendario de Encuentros</h2>
+            
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- El calendario se cargará aquí dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Sección Partidos -->
+        <div id="partidos" class="section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">⚽ Gestión de Partidos</h2>
+            
+            <div id="matchesContainer">
+                <!-- Los partidos se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Sección Eliminatorias -->
+        <div id="eliminatorias" class="section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">🏆 Cuadro de Eliminatorias</h2>
+            
+            <div class="tournament-bracket" id="tournamentBracket">
+                <!-- El cuadro de eliminatorias se cargará aquí -->
+            </div>
+        </div>
+
+        <!-- Sección Estadísticas -->
+        <div id="estadisticas" class="section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">📊 Estadísticas del Torneo</h2>
+            
+            <div class="stats-grid" id="statsGrid">
+                <!-- Las estadísticas se cargarán aquí -->
+            </div>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 1rem;">🏅 Tabla de Posiciones</h3>
+            <table class="standings-table" id="standingsTable">
+                <!-- La tabla se cargará dinámicamente -->
+            </table>
+        </div>
+
+        <!-- Sección Configuración -->
+        <div id="configuracion" class="section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #667eea;">⚙️ Configuración del Sistema</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <h3>Reiniciar Torneo</h3>
+                    <p>Reinicia todos los resultados y vuelve al estado inicial</p>
+                    <button class="btn danger" onclick="resetTournament()" style="margin-top: 1rem;">
+                        Reiniciar Todo
+                    </button>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💾</div>
+                    <h3>Exportar Datos</h3>
+                    <p>Exporta toda la información del torneo</p>
+                    <div class="export-buttons">
+                        <button class="btn" onclick="exportToJSON()">JSON</button>
+                        <button class="btn secondary" onclick="exportToPDF()">PDF</button>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <h3>Importar Datos</h3>
+                    <p>Importa configuración desde archivo</p>
+                    <input type="file" id="importFile" accept=".json" style="margin-top: 1rem;">
+                    <button class="btn" onclick="importData()" style="margin-top: 0.5rem;">
+                        Importar
+                    </button>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔧</div>
+                    <h3>Configuración Avanzada</h3>
+                    <p>Ajustes del sistema de puntuación</p>
+                    <button class="btn secondary" onclick="openAdvancedSettings()" style="margin-top: 1rem;">
+                        Configurar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para configuración avanzada -->
+    <div id="advancedModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">⚙️ Configuración Avanzada</h3>
+                <button class="close-modal" onclick="closeModal('advancedModal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Puntos por victoria:</label>
+                <input type="number" id="pointsWin" value="3">
+            </div>
+            
+            <div class="form-group">
+                <label>Puntos por empate:</label>
+                <input type="number" id="pointsDraw" value="1">
+            </div>
+            
+            <div class="form-group">
+                <label>Puntos por derrota:</label>
+                <input type="number" id="pointsLoss" value="0">
+            </div>
+            
+            <div class="form-group">
+                <label>Tiempo límite por pregunta (segundos):</label>
+                <input type="number" id="timeLimit" value="20">
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" onclick="saveAdvancedSettings()">Guardar Configuración</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para gestión de partidos -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">⚽ Gestionar Partido</h3>
+                <button class="close-modal" onclick="closeModal('matchModal')">&times;</button>
+            </div>
+            
+            <div id="matchModalContent">
+                <!-- El contenido se cargará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        // SISTEMA DE GESTIÓN COMPLETO DEL CONCURSO BÍBLICO
+        
+        class BiblicalTournamentManager {
+            constructor() {
+                this.teams = {};
+                this.matches = {};
+                this.calendar = {};
+                this.settings = {
+                    pointsWin: 3,
+                    pointsDraw: 1,
+                    pointsLoss: 0,
+                    timeLimit: 20
+                };
+                this.currentStage = 'preliminares';
+                this.stages = ['preliminares', 'cuartos', 'semifinales', 'final'];
+                
+                this.initializeTeams();
+                this.initializeCalendar();
+                this.initializeMatches();
+                this.loadInterface();
+            }
+
+            initializeTeams() {
+                this.teams = {
+                    // EQUIPOS FEMENINOS
+                    'F1': {
+                        id: 'F1',
+                        name: 'Equipo F1',
+                        category: 'femmes',
+                        members: ['Sr. Billy', 'Sr. Bertha', 'Sr. Emma'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'F2': {
+                        id: 'F2',
+                        name: 'Equipo F2',
+                        category: 'femmes',
+                        members: ['Sr. Hélène (Marimoz)', 'Sr. Myriame', 'Sr. Rachélle'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'F3': {
+                        id: 'F3',
+                        name: 'Equipo F3',
+                        category: 'femmes',
+                        members: ['Sr. Chrisna', 'Sr. Monique', 'Sr. Martine'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'F4': {
+                        id: 'F4',
+                        name: 'Equipo F4',
+                        category: 'femmes',
+                        members: ['Sr. Décoline', 'Sr. Wilner', 'Sr. Julvert'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+
+                    // EQUIPOS MASCULINOS
+                    'H1': {
+                        id: 'H1',
+                        name: 'Equipo H1',
+                        category: 'hommes',
+                        members: ['Fr. Antonio', 'Fr. Theophil', 'Fr. David'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'H2': {
+                        id: 'H2',
+                        name: 'Equipo H2',
+                        category: 'hommes',
+                        members: ['Fr. Jimmy Saúl', 'Fr. Jesny Marc', 'Fr. Antoine Andresaint'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'H3': {
+                        id: 'H3',
+                        name: 'Equipo H3',
+                        category: 'hommes',
+                        members: ['Fr. Wilner', 'Fr. Pelius', 'Fr. Saintilus'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'H4': {
+                        id: 'H4',
+                        name: 'Equipo H4',
+                        category: 'hommes',
+                        members: ['Fr. Decolline', 'Fr. Frisnel', 'Fr. Cedes'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+
+                    // EQUIPOS JÓVENES
+                    'J1': {
+                        id: 'J1',
+                        name: 'Equipo J1',
+                        category: 'jeunes',
+                        members: ['Fr. Daynson', 'Sr. Christrrlange', 'Sr. Nikaury'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'J2': {
+                        id: 'J2',
+                        name: 'Equipo J2',
+                        category: 'jeunes',
+                        members: ['Fr. Lovegens', 'Fr. Dorval', 'Fr. Senley E.'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'J3': {
+                        id: 'J3',
+                        name: 'Equipo J3',
+                        category: 'jeunes',
+                        members: ['Fr. Chrisné', 'Sr. Fabilie', 'Sr. Kimberly'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    },
+                    'J4': {
+                        id: 'J4',
+                        name: 'Equipo J4',
+                        category: 'jeunes',
+                        members: ['Sr. Olguine', 'Sr. Djeve', 'Fr. Jean Herard'],
+                        status: 'active',
+                        points: 0,
+                        matches: { played: 0, won: 0, lost: 0, drawn: 0 },
+                        stage: 'preliminares',
+                        eliminated: false,
+                        position: 0
+                    }
+                };
+
+                // EQUIPOS DE RESERVA
+                this.reserveTeams = {
+                    femmes: ['Sr. Aly', 'Sr. Venuse', 'Sr. Cédieu'],
+                    hommes: ['Sr. Selondieu', 'Sr. Nakense', 'Sr. Bonhomme'],
+                    jeunes: ['Sr. Malaika', 'Sr. Wilnise', 'Sr. Dulianise']
+                };
+            }
+
+            initializeCalendar() {
+                this.calendar = {
+                    '2025-08-02': {
+                        date: '2025-08-02',
+                        dayName: 'Samedi 2 août',
+                        stage: 'Eliminatorias 1',
+                        matches: ['match_1_1', 'match_1_2'],
+                        status: 'pending'
+                    },
+                    '2025-08-09': {
+                        date: '2025-08-09',
+                        dayName: 'Samedi 9 août',
+                        stage: 'Eliminatorias 2',
+                        matches: ['match_2_1', 'match_2_2'],
+                        status: 'pending'
+                    },
+                    '2025-08-16': {
+                        date: '2025-08-16',
+                        dayName: 'Samedi 16 août',
+                        stage: 'Eliminatorias 3',
+                        matches: ['match_3_1', 'match_3_2'],
+                        status: 'pending'
+                    },
+                    '2025-08-23': {
+                        date: '2025-08-23',
+                        dayName: 'Samedi 23 août',
+                        stage: 'Cuartos de Final',
+                        matches: ['match_4_1', 'match_4_2', 'match_4_3'],
+                        status: 'pending'
+                    },
+                    '2025-08-30': {
+                        date: '2025-08-30',
+                        dayName: 'Samedi 30 août',
+                        stage: 'Semifinales',
+                        matches: ['match_5_1', 'match_5_2'],
+                        status: 'pending'
+                    },
+                    '2025-08-31': {
+                        date: '2025-08-31',
+                        dayName: 'Dimanche 31 août',
+                        stage: 'Final y Premiación',
+                        matches: ['match_6_1'],
+                        status: 'pending'
+                    }
+                };
+            }
+
+            initializeMatches() {
+                this.matches = {
+                    // PRIMERA FECHA - 2 AGOSTO
+                    'match_1_1': {
+                        id: 'match_1_1',
+                        date: '2025-08-02',
+                        stage: 'Eliminatorias 1',
+                        round: 1,
+                        teamA: 'F1',
+                        teamB: 'H1',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:00',
+                        duration: 60
+                    },
+                    'match_1_2': {
+                        id: 'match_1_2',
+                        date: '2025-08-02',
+                        stage: 'Eliminatorias 1',
+                        round: 1,
+                        teamA: 'J1',
+                        teamB: 'J2',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:30',
+                        duration: 60
+                    },
+
+                    // SEGUNDA FECHA - 9 AGOSTO
+                    'match_2_1': {
+                        id: 'match_2_1',
+                        date: '2025-08-09',
+                        stage: 'Eliminatorias 2',
+                        round: 2,
+                        teamA: 'F2',
+                        teamB: 'H2',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:00',
+                        duration: 60
+                    },
+                    'match_2_2': {
+                        id: 'match_2_2',
+                        date: '2025-08-09',
+                        stage: 'Eliminatorias 2',
+                        round: 2,
+                        teamA: 'J3',
+                        teamB: 'J4',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:30',
+                        duration: 60
+                    },
+
+                    // TERCERA FECHA - 16 AGOSTO
+                    'match_3_1': {
+                        id: 'match_3_1',
+                        date: '2025-08-16',
+                        stage: 'Eliminatorias 3',
+                        round: 3,
+                        teamA: 'F3',
+                        teamB: 'H3',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:00',
+                        duration: 60
+                    },
+                    'match_3_2': {
+                        id: 'match_3_2',
+                        date: '2025-08-16',
+                        stage: 'Eliminatorias 3',
+                        round: 3,
+                        teamA: 'F4',
+                        teamB: 'H4',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:30',
+                        duration: 60
+                    },
+
+                    // CUARTA FECHA - 23 AGOSTO
+                    'match_4_1': {
+                        id: 'match_4_1',
+                        date: '2025-08-23',
+                        stage: 'Cuartos de Final',
+                        round: 4,
+                        teamA: 'TBD_1', // Se definirá según ganadores
+                        teamB: 'TBD_2',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:00',
+                        duration: 60
+                    },
+                    'match_4_2': {
+                        id: 'match_4_2',
+                        date: '2025-08-23',
+                        stage: 'Cuartos de Final',
+                        round: 4,
+                        teamA: 'TBD_3',
+                        teamB: 'TBD_4',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:30',
+                        duration: 60
+                    },
+                    'match_4_3': {
+                        id: 'match_4_3',
+                        date: '2025-08-23',
+                        stage: 'Cuartos de Final',
+                        round: 4,
+                        teamA: 'TBD_5',
+                        teamB: 'TBD_6',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '17:00',
+                        duration: 60
+                    },
+
+                    // QUINTA FECHA - 30 AGOSTO
+                    'match_5_1': {
+                        id: 'match_5_1',
+                        date: '2025-08-30',
+                        stage: 'Semifinales',
+                        round: 5,
+                        teamA: 'TBD_SF1',
+                        teamB: 'TBD_SF2',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:00',
+                        duration: 60
+                    },
+                    'match_5_2': {
+                        id: 'match_5_2',
+                        date: '2025-08-30',
+                        stage: 'Semifinales',
+                        round: 5,
+                        teamA: 'TBD_SF3',
+                        teamB: 'TBD_SF4',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '18:30',
+                        duration: 60
+                    },
+
+                    // SEXTA FECHA - 31 AGOSTO
+                    'match_6_1': {
+                        id: 'match_6_1',
+                        date: '2025-08-31',
+                        stage: 'Final',
+                        round: 6,
+                        teamA: 'TBD_F1',
+                        teamB: 'TBD_F2',
+                        scoreA: null,
+                        scoreB: null,
+                        winner: null,
+                        status: 'pending',
+                        notes: '',
+                        startTime: '15:00',
+                        duration: 90
+                    }
+                };
+            }
+
+            // MÉTODOS PRINCIPALES DE GESTIÓN
+
+            recordMatchResult(matchId, scoreA, scoreB, notes = '') {
+                const match = this.matches[matchId];
+                if (!match) {
+                    this.showNotification('Partido no encontrado', 'error');
+                    return false;
+                }
+
+                // Validar scores
+                const numScoreA = parseInt(scoreA);
+                const numScoreB = parseInt(scoreB);
+                
+                if (isNaN(numScoreA) || isNaN(numScoreB) || numScoreA < 0 || numScoreB < 0) {
+                    this.showNotification('Puntuaciones inválidas', 'error');
+                    return false;
+                }
+
+                // Actualizar match
+                match.scoreA = numScoreA;
+                match.scoreB = numScoreB;
+                match.notes = notes;
+                match.status = 'completed';
+
+                // Determinar ganador
+                if (numScoreA > numScoreB) {
+                    match.winner = match.teamA;
+                } else if (numScoreB > numScoreA) {
+                    match.winner = match.teamB;
+                } else {
+                    match.winner = 'draw';
+                }
+
+                // Actualizar estadísticas de equipos
+                this.updateTeamStats(match.teamA, match.teamB, numScoreA, numScoreB);
+
+                // Actualizar progreso del torneo
+                this.updateTournamentProgress();
+
+                // Generar próximos enfrentamientos si es necesario
+                this.generateNextMatches();
+
+                this.showNotification('Resultado registrado exitosamente', 'success');
+                this.loadInterface();
+                return true;
+            }
+
+            updateTeamStats(teamAId, teamBId, scoreA, scoreB) {
+                const teamA = this.teams[teamAId];
+                const teamB = this.teams[teamBId];
+
+                if (!teamA || !teamB) return;
+
+                // Actualizar estadísticas
+                teamA.matches.played++;
+                teamB.matches.played++;
+
+                if (scoreA > scoreB) {
+                    // TeamA gana
+                    teamA.matches.won++;
+                    teamA.points += this.settings.pointsWin;
+                    teamB.matches.lost++;
+                    teamB.points += this.settings.pointsLoss;
+                    
+                    // En eliminatorias, el perdedor queda eliminado
+                    if (this.isEliminationStage()) {
+                        teamB.eliminated = true;
+                        teamB.status = 'eliminated';
+                    }
+                } else if (scoreB > scoreA) {
+                    // TeamB gana
+                    teamB.matches.won++;
+                    teamB.points += this.settings.pointsWin;
+                    teamA.matches.lost++;
+                    teamA.points += this.settings.pointsLoss;
+                    
+                    // En eliminatorias, el perdedor queda eliminado
+                    if (this.isEliminationStage()) {
+                        teamA.eliminated = true;
+                        teamA.status = 'eliminated';
+                    }
+                } else {
+                    // Empate
+                    teamA.matches.drawn++;
+                    teamB.matches.drawn++;
+                    teamA.points += this.settings.pointsDraw;
+                    teamB.points += this.settings.pointsDraw;
+                }
+            }
+
+            isEliminationStage() {
+                return this.currentStage !== 'preliminares';
+            }
+
+            generateNextMatches() {
+                // Verificar si hay que generar los siguientes enfrentamientos
+                const completedMatches = Object.values(this.matches).filter(m => m.status === 'completed');
+                
+                // Lógica para generar enfrentamientos de cuartos de final
+                if (completedMatches.length === 6) { // Después de las 3 primeras fechas
+                    this.generateQuarterfinals();
+                }
+                
+                // Lógica para generar semifinales
+                if (completedMatches.length === 9) { // Después de cuartos
+                    this.generateSemifinals();
+                }
+                
+                // Lógica para generar final
+                if (completedMatches.length === 11) { // Después de semifinales
+                    this.generateFinal();
+                }
+            }
+
+            generateQuarterfinals() {
+                const winners = this.getQualifiedTeams();
+                
+                if (winners.length >= 6) {
+                    // Actualizar matches con los equipos clasificados
+                    this.matches['match_4_1'].teamA = winners[0];
+                    this.matches['match_4_1'].teamB = winners[1];
+                    this.matches['match_4_2'].teamA = winners[2];
+                    this.matches['match_4_2'].teamB = winners[3];
+                    this.matches['match_4_3'].teamA = winners[4];
+                    this.matches['match_4_3'].teamB = winners[5];
+                    
+                    this.currentStage = 'cuartos';
+                    this.showNotification('¡Cuartos de final generados!', 'success');
+                }
+            }
+
+            generateSemifinals() {
+                const semifinalists = this.getSemifinalists();
+                
+                if (semifinalists.length >= 4) {
+                    this.matches['match_5_1'].teamA = semifinalists[0];
+                    this.matches['match_5_1'].teamB = semifinalists[1];
+                    this.matches['match_5_2'].teamA = semifinalists[2];
+                    this.matches['match_5_2'].teamB = semifinalists[3];
+                    
+                    this.currentStage = 'semifinales';
+                    this.showNotification('¡Semifinales generadas!', 'success');
+                }
+            }
+
+            generateFinal() {
+                const finalists = this.getFinalists();
+                
+                if (finalists.length >= 2) {
+                    this.matches['match_6_1'].teamA = finalists[0];
+                    this.matches['match_6_1'].teamB = finalists[1];
+                    
+                    this.currentStage = 'final';
+                    this.showNotification('¡Final generada!', 'success');
+                }
+            }
+
+            getQualifiedTeams() {
+                const winners = [];
+                
+                // Obtener ganadores de las primeras 3 fechas
+                for (let i = 1; i <= 3; i++) {
+                    for (let j = 1; j <= 2; j++) {
+                        const matchId = `match_${i}_${j}`;
+                        const match = this.matches[matchId];
+                        if (match && match.winner && match.winner !== 'draw') {
+                            winners.push(match.winner);
+                        }
+                    }
+                }
+                
+                return winners;
+            }
+
+            getSemifinalists() {
+                const semifinalists = [];
+                
+                // Obtener ganadores de cuartos + mejor perdedor
+                for (let i = 1; i <= 3; i++) {
+                    const matchId = `match_4_${i}`;
+                    const match = this.matches[matchId];
+                    if (match && match.winner && match.winner !== 'draw') {
+                        semifinalists.push(match.winner);
+                    }
+                }
+                
+                // Agregar mejor perdedor si es necesario
+                if (semifinalists.length === 3) {
+                    const bestLoser = this.getBestLoser();
+                    if (bestLoser) {
+                        semifinalists.push(bestLoser);
+                    }
+                }
+                
+                return semifinalists;
+            }
+
+            getFinalists() {
+                const finalists = [];
+                
+                for (let i = 1; i <= 2; i++) {
+                    const matchId = `match_5_${i}`;
+                    const match = this.matches[matchId];
+                    if (match && match.winner && match.winner !== 'draw') {
+                        finalists.push(match.winner);
+                    }
+                }
+                
+                return finalists;
+            }
+
+            getBestLoser() {
+                // Implementar lógica para determinar el mejor perdedor
+                const losers = Object.values(this.teams).filter(team => 
+                    team.status === 'eliminated' && team.matches.played > 0
+                );
+                
+                losers.sort((a, b) => {
+                    // Ordenar por puntos, luego por diferencia de goles, etc.
+                    if (b.points !== a.points) return b.points - a.points;
+                    return b.matches.won - a.matches.won;
+                });
+                
+                return losers.length > 0 ? losers[0].id : null;
+            }
+
+            updateTournamentProgress() {
+                const totalMatches = Object.keys(this.matches).length;
+                const completedMatches = Object.values(this.matches).filter(m => m.status === 'completed').length;
+                const progress = Math.round((completedMatches / totalMatches) * 100);
+                
+                const progressElement = document.getElementById('tournamentProgress');
+                const progressText = document.getElementById('progressText');
+                
+                if (progressElement) progressElement.style.width = `${progress}%`;
+                if (progressText) progressText.textContent = `${progress}%`;
+            }
+
+            // MÉTODOS DE INTERFAZ
+
+            loadInterface() {
+                this.loadTeamsSection();
+                this.loadCalendarSection();
+                this.loadMatchesSection();
+                this.loadBracketSection();
+                this.loadStatsSection();
+                this.updateTournamentProgress();
+            }
+
+            loadTeamsSection() {
+                const container = document.getElementById('teamsGrid');
+                if (!container) return;
+
+                container.innerHTML = '';
+
+                Object.values(this.teams).forEach(team => {
+                    const teamCard = this.createTeamCard(team);
+                    container.appendChild(teamCard);
+                });
+
+                // Actualizar resumen
+                this.updateTeamsSummary();
+            }
+
+            createTeamCard(team) {
+                const card = document.createElement('div');
+                card.className = `team-card ${team.category}`;
+                
+                if (team.eliminated) {
+                    card.classList.add('eliminated');
+                } else if (team.matches.won > 0 && !team.eliminated) {
+                    card.classList.add('winner');
+                }
+
+                const statusText = team.eliminated ? 'Eliminado' : 'Activo';
+                const statusClass = team.eliminated ? 'eliminated' : 'active';
+
+                card.innerHTML = `
+                    <div class="team-header">
+                        <span>${team.name}</span>
+                        <span class="team-status ${statusClass}">${statusText}</span>
+                    </div>
+                    
+                    <ul class="members-list">
+                        ${team.members.map(member => `<li>👤 ${member}</li>`).join('')}
+                    </ul>
+                    
+                    <div class="team-stats">
+                        <div class="stat">
+                            <div class="stat-value">${team.points}</div>
+                            <div class="stat-label">Puntos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${team.matches.won}</div>
+                            <div class="stat-label">Victorias</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${team.matches.lost}</div>
+                            <div class="stat-label">Derrotas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${team.matches.played}</div>
+                            <div class="stat-label">Jugados</div>
+                        </div>
+                    </div>
+                `;
+
+                return card;
+            }
+
+            updateTeamsSummary() {
+                const totalTeams = Object.keys(this.teams).length;
+                const activeTeams = Object.values(this.teams).filter(t => !t.eliminated).length;
+                const eliminatedTeams = totalTeams - activeTeams;
+
+                const totalElement = document.getElementById('totalTeams');
+                const activeElement = document.getElementById('activeTeams');
+                const eliminatedElement = document.getElementById('eliminatedTeams');
+
+                if (totalElement) totalElement.textContent = totalTeams;
+                if (activeElement) activeElement.textContent = activeTeams;
+                if (eliminatedElement) eliminatedElement.textContent = eliminatedTeams;
+            }
+
+            loadCalendarSection() {
+                const container = document.getElementById('calendarGrid');
+                if (!container) return;
+
+                container.innerHTML = '';
+
+                Object.values(this.calendar).forEach(day => {
+                    const dayCard = this.createCalendarDayCard(day);
+                    container.appendChild(dayCard);
+                });
+            }
+
+            createCalendarDayCard(day) {
+                const card = document.createElement('div');
+                card.className = 'calendar-day';
+
+                const matches = day.matches.map(matchId => {
+                    const match = this.matches[matchId];
+                    if (!match) return '';
+
+                    const teamAName = this.getTeamDisplayName(match.teamA);
+                    const teamBName = this.getTeamDisplayName(match.teamB);
+                    const status = match.status === 'completed' ? 'completed' : 'pending';
+                    const result = match.status === 'completed' ? 
+                        ` (${match.scoreA}-${match.scoreB})` : '';
+
+                    return `
+                        <li class="match-item ${status}">
+                            <strong>${match.startTime}</strong><br>
+                            ${teamAName} vs ${teamBName}${result}
+                        </li>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="day-header">
+                        <div>${day.dayName}</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">${day.stage}</div>
+                    </div>
+                    <ul class="matches-list">
+                        ${matches}
+                    </ul>
+                `;
+
+                return card;
+            }
+
+            getTeamDisplayName(teamId) {
+                if (teamId.startsWith('TBD')) {
+                    return teamId.replace('TBD_', 'Por definir ');
+                }
+                return this.teams[teamId] ? this.teams[teamId].name : teamId;
+            }
+
+            loadMatchesSection() {
+                const container = document.getElementById('matchesContainer');
+                if (!container) return;
+
+                container.innerHTML = '';
+
+                // Agrupar partidos por fecha
+                const matchesByDate = {};
+                Object.values(this.matches).forEach(match => {
+                    if (!matchesByDate[match.date]) {
+                        matchesByDate[match.date] = [];
+                    }
+                    matchesByDate[match.date].push(match);
+                });
+
+                Object.entries(matchesByDate).forEach(([date, matches]) => {
+                    const section = this.createMatchSection(date, matches);
+                    container.appendChild(section);
+                });
+            }
+
+            createMatchSection(date, matches) {
+                const section = document.createElement('div');
+                section.className = 'match-section';
+
+                const calendarDay = this.calendar[date];
+                const dayName = calendarDay ? calendarDay.dayName : date;
+                const stage = calendarDay ? calendarDay.stage : 'Fase';
+
+                section.innerHTML = `
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: #667eea;">
+                        ${dayName} - ${stage}
+                    </h3>
+                `;
+
+                matches.forEach(match => {
+                    const matchCard = this.createMatchCard(match);
+                    section.appendChild(matchCard);
+                });
+
+                return section;
+            }
+
+            createMatchCard(match) {
+                const card = document.createElement('div');
+                card.className = 'match-card';
+
+                const teamAName = this.getTeamDisplayName(match.teamA);
+                const teamBName = this.getTeamDisplayName(match.teamB);
+                const isCompleted = match.status === 'completed';
+                const canPlay = !match.teamA.startsWith('TBD') && !match.teamB.startsWith('TBD');
+
+                card.innerHTML = `
+                    <div class="match-header">
+                        <div class="match-date">${match.startTime} - ${match.duration} min</div>
+                        <div class="match-stage">${match.stage}</div>
+                    </div>
+                    
+                    <div class="match-vs">
+                        <div class="team-match ${isCompleted && match.winner === match.teamA ? 'winner' : isCompleted && match.winner !== match.teamA && match.winner !== 'draw' ? 'loser' : ''}">
+                            <h4>${teamAName}</h4>
+                            ${isCompleted ? `<div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">${match.scoreA}</div>` : ''}
+                        </div>
+                        
+                        <div class="vs-divider">VS</div>
+                        
+                        <div class="team-match ${isCompleted && match.winner === match.teamB ? 'winner' : isCompleted && match.winner !== match.teamB && match.winner !== 'draw' ? 'loser' : ''}">
+                            <h4>${teamBName}</h4>
+                            ${isCompleted ? `<div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">${match.scoreB}</div>` : ''}
+                        </div>
+                    </div>
+                    
+                    ${!isCompleted && canPlay ? `
+                        <div class="score-input">
+                            <div class="score-group">
+                                <label>Puntos ${teamAName}</label>
+                                <input type="number" id="scoreA_${match.id}" min="0" value="0">
+                            </div>
+                            <div class="score-group">
+                                <label>Puntos ${teamBName}</label>
+                                <input type="number" id="scoreB_${match.id}" min="0" value="0">
+                            </div>
+                        </div>
+                        
+                        <div class="match-actions">
+                            <button class="btn" onclick="recordMatch('${match.id}')">
+                                📝 Registrar Resultado
+                            </button>
+                        </div>
+                    ` : ''}
+                    
+                    ${isCompleted ? `
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <div class="alert success">
+                                🏆 Ganador: ${match.winner === 'draw' ? 'Empate' : this.getTeamDisplayName(match.winner)}
+                            </div>
+                            ${match.notes ? `<p style="font-style: italic; margin-top: 0.5rem;">Notas: ${match.notes}</p>` : ''}
+                            <button class="btn secondary" onclick="editMatch('${match.id}')">
+                                ✏️ Editar Resultado
+                            </button>
+                        </div>
+                    ` : ''}
+                `;
+
+                return card;
+            }
+
+            loadBracketSection() {
+                const container = document.getElementById('tournamentBracket');
+                if (!container) return;
+
+                container.innerHTML = this.generateBracketHTML();
+            }
+
+            generateBracketHTML() {
+                const eliminatorias1 = ['match_1_1', 'match_1_2'];
+                const eliminatorias2 = ['match_2_1', 'match_2_2'];
+                const eliminatorias3 = ['match_3_1', 'match_3_2'];
+                const cuartos = ['match_4_1', 'match_4_2', 'match_4_3'];
+                const semifinales = ['match_5_1', 'match_5_2'];
+                const final = ['match_6_1'];
+
+                return `
+                    <div class="round-title">🎯 Eliminatorias Primera Fase</div>
+                    <div class="bracket-round">
+                        ${eliminatorias1.concat(eliminatorias2, eliminatorias3).map(matchId => this.createBracketMatch(matchId)).join('')}
+                    </div>
+                    
+                    <div class="round-title">🔥 Cuartos de Final</div>
+                    <div class="bracket-round">
+                        ${cuartos.map(matchId => this.createBracketMatch(matchId)).join('')}
+                    </div>
+                    
+                    <div class="round-title">⚡ Semifinales</div>
+                    <div class="bracket-round">
+                        ${semifinales.map(matchId => this.createBracketMatch(matchId)).join('')}
+                    </div>
+                    
+                    <div class="round-title">👑 GRAN FINAL</div>
+                    <div class="bracket-round">
+                        ${this.createBracketMatch(final[0])}
+                    </div>
+                `;
+            }
+
+            createBracketMatch(matchId) {
+                const match = this.matches[matchId];
+                if (!match) return '';
+
+                const teamAName = this.getTeamDisplayName(match.teamA);
+                const teamBName = this.getTeamDisplayName(match.teamB);
+                const isCompleted = match.status === 'completed';
+
+                return `
+                    <div class="bracket-match ${isCompleted ? 'completed' : ''}">
+                        <div style="text-align: center; font-weight: 700; margin-bottom: 0.5rem; color: #667eea;">
+                            ${match.stage}
+                        </div>
+                        <div class="bracket-team ${isCompleted && match.winner === match.teamA ? 'winner' : ''}">
+                            ${teamAName} ${isCompleted ? `(${match.scoreA})` : ''}
+                        </div>
+                        <div class="bracket-team ${isCompleted && match.winner === match.teamB ? 'winner' : ''}">
+                            ${teamBName} ${isCompleted ? `(${match.scoreB})` : ''}
+                        </div>
+                        ${isCompleted ? `
+                            <div style="text-align: center; margin-top: 0.5rem; font-weight: 700; color: #28a745;">
+                                🏆 ${match.winner === 'draw' ? 'Empate' : this.getTeamDisplayName(match.winner)}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            loadStatsSection() {
+                this.loadGeneralStats();
+                this.loadStandingsTable();
+            }
+
+            loadGeneralStats() {
+                const container = document.getElementById('statsGrid');
+                if (!container) return;
+
+                const totalMatches = Object.keys(this.matches).length;
+                const completedMatches = Object.values(this.matches).filter(m => m.status === 'completed').length;
+                const remainingMatches = totalMatches - completedMatches;
+                const activeTeams = Object.values(this.teams).filter(t => !t.eliminated).length;
+                const totalGoals = Object.values(this.matches)
+                    .filter(m => m.status === 'completed')
+                    .reduce((sum, m) => sum + (m.scoreA || 0) + (m.scoreB || 0), 0);
+
+                container.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon">⚽</div>
+                        <div class="stat-number">${completedMatches}</div>
+                        <div class="stat-description">Partidos Completados</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-number">${remainingMatches}</div>
+                        <div class="stat-description">Partidos Pendientes</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number">${activeTeams}</div>
+                        <div class="stat-description">Equipos Activos</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-number">${totalGoals}</div>
+                        <div class="stat-description">Total Puntos</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-number">${this.currentStage}</div>
+                        <div class="stat-description">Fase Actual</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-number">${Math.round((completedMatches / totalMatches) * 100)}%</div>
+                        <div class="stat-description">Progreso Torneo</div>
+                    </div>
+                `;
+            }
+
+            loadStandingsTable() {
+                const table = document.getElementById('standingsTable');
+                if (!table) return;
+
+                const teams = Object.values(this.teams).sort((a, b) => {
+                    if (b.points !== a.points) return b.points - a.points;
+                    if (b.matches.won !== a.matches.won) return b.matches.won - a.matches.won;
+                    return a.matches.lost - b.matches.lost;
+                });
+
+                const headers = `
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Equipo</th>
+                            <th>Categoría</th>
+                            <th>PJ</th>
+                            <th>PG</th>
+                            <th>PE</th>
+                            <th>PP</th>
+                            <th>Pts</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                `;
+
+                const rows = teams.map((team, index) => {
+                    const position = index + 1;
+                    const categoryNames = {
+                        'femmes': 'Femenino',
+                        'hommes': 'Masculino',
+                        'jeunes': 'Jóvenes'
+                    };
+
+                    return `
+                        <tr>
+                            <td><span class="position">${position}</span></td>
+                            <td><strong>${team.name}</strong></td>
+                            <td>${categoryNames[team.category] || team.category}</td>
+                            <td>${team.matches.played}</td>
+                            <td>${team.matches.won}</td>
+                            <td>${team.matches.drawn}</td>
+                            <td>${team.matches.lost}</td>
+                            <td><strong>${team.points}</strong></td>
+                            <td>
+                                <span style="color: ${team.eliminated ? '#dc3545' : '#28a745'}; font-weight: 600;">
+                                    ${team.eliminated ? '❌ Eliminado' : '✅ Activo'}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                table.innerHTML = headers + '<tbody>' + rows + '</tbody>';
+            }
+
+            // MÉTODOS DE UTILIDAD
+
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                const notificationText = document.getElementById('notificationText');
+                
+                if (!notification || !notificationText) return;
+
+                notificationText.textContent = message;
+                notification.className = `notification ${type} show`;
+
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            resetTournament() {
+                if (confirm('¿Estás seguro de que quieres reiniciar todo el torneo? Esta acción no se puede deshacer.')) {
+                    // Reiniciar equipos
+                    Object.values(this.teams).forEach(team => {
+                        team.points = 0;
+                        team.matches = { played: 0, won: 0, lost: 0, drawn: 0 };
+                        team.eliminated = false;
+                        team.status = 'active';
+                        team.position = 0;
+                    });
+
+                    // Reiniciar partidos
+                    Object.values(this.matches).forEach(match => {
+                        match.scoreA = null;
+                        match.scoreB = null;
+                        match.winner = null;
+                        match.status = 'pending';
+                        match.notes = '';
+                    });
+
+                    // Resetear calendario
+                    Object.values(this.calendar).forEach(day => {
+                        day.status = 'pending';
+                    });
+
+                    this.currentStage = 'preliminares';
+                    
+                    this.showNotification('Torneo reiniciado exitosamente', 'success');
+                    this.loadInterface();
+                }
+            }
+
+            exportToJSON() {
+                const data = {
+                    teams: this.teams,
+                    matches: this.matches,
+                    calendar: this.calendar,
+                    settings: this.settings,
+                    currentStage: this.currentStage,
+                    exportDate: new Date().toISOString()
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `concurso_biblico_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+
+                this.showNotification('Datos exportados exitosamente', 'success');
+            }
+
+            exportToPDF() {
+                // Crear contenido HTML para el PDF
+                const content = this.generatePDFContent();
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write(content);
+                newWindow.document.close();
+                newWindow.print();
+
+                this.showNotification('Informe generado para impresión', 'success');
+            }
+
+            generatePDFContent() {
+                const date = new Date().toLocaleDateString('es-ES');
+                
+                return `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Informe Concurso Bíblico ${date}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            h1, h2, h3 { color: #667eea; }
+                            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                            th { background-color: #f8f9fa; }
+                            .header { text-align: center; margin-bottom: 30px; }
+                            .stats { display: flex; justify-content: space-around; margin: 20px 0; }
+                            .stat { text-align: center; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <h1>🏛️ IGLESIA DE LOS ELEGIDOS 🏛️</h1>
+                            <h2>Informe del Concurso Bíblico 2025</h2>
+                            <p>Fecha del informe: ${date}</p>
+                            <p>Organizador: PETERLY BRENORD</p>
+                        </div>
+                        
+                        ${this.generateTeamsReport()}
+                        ${this.generateMatchesReport()}
+                        ${this.generateStandingsReport()}
+                        
+                        <div style="margin-top: 50px; text-align: center; font-style: italic;">
+                            <p>Que el Señor bendiga este concurso y guíe a cada participante en su estudio de las Sagradas Escrituras.</p>
+                        </div>
+                    </body>
+                    </html>
+                `;
+            }
+
+            generateTeamsReport() {
+                const teams = Object.values(this.teams);
+                const activeTeams = teams.filter(t => !t.eliminated).length;
+                const eliminatedTeams = teams.length - activeTeams;
+
+                return `
+                    <h3>📊 Resumen de Equipos</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>${teams.length}</strong><br>Total Equipos
+                        </div>
+                        <div class="stat">
+                            <strong>${activeTeams}</strong><br>Equipos Activos
+                        </div>
+                        <div class="stat">
+                            <strong>${eliminatedTeams}</strong><br>Equipos Eliminados
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Equipo</th>
+                                <th>Categoría</th>
+                                <th>Miembros</th>
+                                <th>Estado</th>
+                                <th>Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${teams.map(team => `
+                                <tr>
+                                    <td>${team.name}</td>
+                                    <td>${team.category}</td>
+                                    <td>${team.members.join(', ')}</td>
+                                    <td>${team.eliminated ? 'Eliminado' : 'Activo'}</td>
+                                    <td>${team.points}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            generateMatchesReport() {
+                const matches = Object.values(this.matches);
+                const completedMatches = matches.filter(m => m.status === 'completed');
+
+                return `
+                    <h3>⚽ Resumen de Partidos</h3>
+                    <p>Partidos completados: ${completedMatches.length} de ${matches.length}</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Fase</th>
+                                <th>Equipo A</th>
+                                <th>Resultado</th>
+                                <th>Equipo B</th>
+                                <th>Ganador</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${completedMatches.map(match => `
+                                <tr>
+                                    <td>${match.date}</td>
+                                    <td>${match.stage}</td>
+                                    <td>${this.getTeamDisplayName(match.teamA)}</td>
+                                    <td>${match.scoreA} - ${match.scoreB}</td>
+                                    <td>${this.getTeamDisplayName(match.teamB)}</td>
+                                    <td>${match.winner === 'draw' ? 'Empate' : this.getTeamDisplayName(match.winner)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            generateStandingsReport() {
+                const teams = Object.values(this.teams).sort((a, b) => {
+                    if (b.points !== a.points) return b.points - a.points;
+                    if (b.matches.won !== a.matches.won) return b.matches.won - a.matches.won;
+                    return a.matches.lost - b.matches.lost;
+                });
+
+                return `
+                    <h3>🏆 Tabla de Posiciones</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Equipo</th>
+                                <th>PJ</th>
+                                <th>PG</th>
+                                <th>PE</th>
+                                <th>PP</th>
+                                <th>Pts</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${teams.map((team, index) => `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>${team.name}</td>
+                                    <td>${team.matches.played}</td>
+                                    <td>${team.matches.won}</td>
+                                    <td>${team.matches.drawn}</td>
+                                    <td>${team.matches.lost}</td>
+                                    <td><strong>${team.points}</strong></td>
+                                    <td>${team.eliminated ? 'Eliminado' : 'Activo'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+
+        // INICIALIZACIÓN Y FUNCIONES GLOBALES
+        let tournamentManager;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            tournamentManager = new BiblicalTournamentManager();
+        });
+
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Actualizar navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Recargar la sección si es necesario
+            if (sectionId === 'estadisticas') {
+                tournamentManager.loadStatsSection();
+            } else if (sectionId === 'eliminatorias') {
+                tournamentManager.loadBracketSection();
+            }
+        }
+
+        function recordMatch(matchId) {
+            const scoreAInput = document.getElementById(`scoreA_${matchId}`);
+            const scoreBInput = document.getElementById(`scoreB_${matchId}`);
+
+            if (!scoreAInput || !scoreBInput) {
+                tournamentManager.showNotification('Error al obtener las puntuaciones', 'error');
+                return;
+            }
+
+            const scoreA = scoreAInput.value;
+            const scoreB = scoreBInput.value;
+
+            if (scoreA === '' || scoreB === '') {
+                tournamentManager.showNotification('Por favor ingresa ambas puntuaciones', 'warning');
+                return;
+            }
+
+            tournamentManager.recordMatchResult(matchId, scoreA, scoreB);
+        }
+
+        function editMatch(matchId) {
+            // Implementar edición de partido
+            const match = tournamentManager.matches[matchId];
+            if (!match) return;
+
+            const newScoreA = prompt(`Nuevos puntos para ${tournamentManager.getTeamDisplayName(match.teamA)}:`, match.scoreA);
+            const newScoreB = prompt(`Nuevos puntos para ${tournamentManager.getTeamDisplayName(match.teamB)}:`, match.scoreB);
+
+            if (newScoreA !== null && newScoreB !== null) {
+                // Resetear estadísticas del partido anterior
+                tournamentManager.reverseMatchStats(matchId);
+                
+                // Registrar nuevo resultado
+                tournamentManager.recordMatchResult(matchId, newScoreA, newScoreB, 'Resultado modificado');
+            }
+        }
+
+        function openAdvancedSettings() {
+            document.getElementById('advancedModal').classList.add('active');
+            
+            // Cargar configuración actual
+            document.getElementById('pointsWin').value = tournamentManager.settings.pointsWin;
+            document.getElementById('pointsDraw').value = tournamentManager.settings.pointsDraw;
+            document.getElementById('pointsLoss').value = tournamentManager.settings.pointsLoss;
+            document.getElementById('timeLimit').value = tournamentManager.settings.timeLimit;
+        }
+
+        function saveAdvancedSettings() {
+            tournamentManager.settings = {
+                pointsWin: parseInt(document.getElementById('pointsWin').value),
+                pointsDraw: parseInt(document.getElementById('pointsDraw').value),
+                pointsLoss: parseInt(document.getElementById('pointsLoss').value),
+                timeLimit: parseInt(document.getElementById('timeLimit').value)
+            };
+
+            closeModal('advancedModal');
+            tournamentManager.showNotification('Configuración guardada exitosamente', 'success');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function resetTournament() {
+            tournamentManager.resetTournament();
+        }
+
+        function exportToJSON() {
+            tournamentManager.exportToJSON();
+        }
+
+        function exportToPDF() {
+            tournamentManager.exportToPDF();
+        }
+
+        function importData() {
+            const fileInput = document.getElementById('importFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                tournamentManager.showNotification('Por favor selecciona un archivo', 'warning');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // Validar datos
+                    if (data.teams && data.matches && data.calendar) {
+                        tournamentManager.teams = data.teams;
+                        tournamentManager.matches = data.matches;
+                        tournamentManager.calendar = data.calendar;
+                        tournamentManager.settings = data.settings || tournamentManager.settings;
+                        tournamentManager.currentStage = data.currentStage || 'preliminares';
+                        
+                        tournamentManager.loadInterface();
+                        tournamentManager.showNotification('Datos importados exitosamente', 'success');
+                    } else {
+                        tournamentManager.showNotification('Formato de archivo inválido', 'error');
+                    }
+                } catch (error) {
+                    tournamentManager.showNotification('Error al leer el archivo', 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // Cerrar modales al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Atajos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // Auto-guardar en localStorage cada 30 segundos
+        setInterval(() => {
+            if (tournamentManager) {
+                const data = {
+                    teams: tournamentManager.teams,
+                    matches: tournamentManager.matches,
+                                        calendar: tournamentManager.calendar,
+                    settings: tournamentManager.settings,
+                    currentStage: tournamentManager.currentStage,
+                    lastSaved: new Date().toISOString()
+                };
+                
+                localStorage.setItem('biblicalTournament', JSON.stringify(data));
+                console.log('📁 Datos guardados automáticamente');
+            }
+        }, 30000); // Auto-guardar cada 30 segundos
+
+        // Cargar datos guardados al inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedData = localStorage.getItem('biblicalTournament');
+            
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    if (confirm('Se encontraron datos guardados. ¿Deseas cargarlos?')) {
+                        // Crear el manager con datos guardados
+                        tournamentManager = new BiblicalTournamentManager();
+                        tournamentManager.teams = data.teams || tournamentManager.teams;
+                        tournamentManager.matches = data.matches || tournamentManager.matches;
+                        tournamentManager.calendar = data.calendar || tournamentManager.calendar;
+                        tournamentManager.settings = data.settings || tournamentManager.settings;
+                        tournamentManager.currentStage = data.currentStage || 'preliminares';
+                        
+                        tournamentManager.loadInterface();
+                        tournamentManager.showNotification('Datos cargados desde guardado automático', 'success');
+                    } else {
+                        tournamentManager = new BiblicalTournamentManager();
+                    }
+                } catch (error) {
+                    console.error('Error al cargar datos guardados:', error);
+                    tournamentManager = new BiblicalTournamentManager();
+                }
+            } else {
+                tournamentManager = new BiblicalTournamentManager();
+            }
+        });
+
+        // Métodos adicionales para el tournamentManager
+        if (typeof BiblicalTournamentManager !== 'undefined') {
+            BiblicalTournamentManager.prototype.reverseMatchStats = function(matchId) {
+                const match = this.matches[matchId];
+                if (!match || match.status !== 'completed') return;
+
+                const teamA = this.teams[match.teamA];
+                const teamB = this.teams[match.teamB];
+
+                if (!teamA || !teamB) return;
+
+                // Revertir estadísticas
+                teamA.matches.played--;
+                teamB.matches.played--;
+
+                if (match.scoreA > match.scoreB) {
+                    teamA.matches.won--;
+                    teamA.points -= this.settings.pointsWin;
+                    teamB.matches.lost--;
+                    teamB.points -= this.settings.pointsLoss;
+                    
+                    if (teamB.eliminated) {
+                        teamB.eliminated = false;
+                        teamB.status = 'active';
+                    }
+                } else if (match.scoreB > match.scoreA) {
+                    teamB.matches.won--;
+                    teamB.points -= this.settings.pointsWin;
+                    teamA.matches.lost--;
+                    teamA.points -= this.settings.pointsLoss;
+                    
+                    if (teamA.eliminated) {
+                        teamA.eliminated = false;
+                        teamA.status = 'active';
+                    }
+                } else {
+                    teamA.matches.drawn--;
+                    teamB.matches.drawn--;
+                    teamA.points -= this.settings.pointsDraw;
+                    teamB.points -= this.settings.pointsDraw;
+                }
+
+                // Resetear match
+                match.status = 'pending';
+                match.scoreA = null;
+                match.scoreB = null;
+                match.winner = null;
+            };
+
+            BiblicalTournamentManager.prototype.generateMatchReport = function(matchId) {
+                const match = this.matches[matchId];
+                if (!match) return '';
+
+                const teamA = this.teams[match.teamA];
+                const teamB = this.teams[match.teamB];
+
+                return `
+                    📊 REPORTE DEL PARTIDO
+                    
+                    🗓️ Fecha: ${match.date}
+                    🏆 Fase: ${match.stage}
+                    ⏰ Hora: ${match.startTime}
+                    
+                    👥 EQUIPOS:
+                    ${teamA ? teamA.name : match.teamA}: ${match.scoreA || 0} puntos
+                    ${teamB ? teamB.name : match.teamB}: ${match.scoreB || 0} puntos
+                    
+                    🏅 Ganador: ${match.winner === 'draw' ? 'Empate' : this.getTeamDisplayName(match.winner)}
+                    
+                    ${match.notes ? `📝 Notas: ${match.notes}` : ''}
+                    
+                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                    Sistema de Gestión - Concurso Bíblico 2025
+                    Iglesia de los Elegidos | Organizador: PETERLY BRENORD
+                `;
+            };
+
+            BiblicalTournamentManager.prototype.exportMatchReport = function(matchId) {
+                const report = this.generateMatchReport(matchId);
+                
+                const blob = new Blob([report], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `reporte_partido_${matchId}_${new Date().toISOString().split('T')[0]}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
+
+                this.showNotification('Reporte del partido exportado', 'success');
+            };
+
+            BiblicalTournamentManager.prototype.getTopScorer = function() {
+                const teamStats = Object.values(this.teams).map(team => {
+                    const totalPoints = Object.values(this.matches)
+                        .filter(m => m.status === 'completed' && (m.teamA === team.id || m.teamB === team.id))
+                        .reduce((sum, m) => {
+                            if (m.teamA === team.id) return sum + (m.scoreA || 0);
+                            if (m.teamB === team.id) return sum + (m.scoreB || 0);
+                            return sum;
+                        }, 0);
+                    
+                    return { ...team, totalPoints };
+                });
+
+                return teamStats.sort((a, b) => b.totalPoints - a.totalPoints)[0];
+            };
+
+            BiblicalTournamentManager.prototype.getMostWins = function() {
+                return Object.values(this.teams).sort((a, b) => b.matches.won - a.matches.won)[0];
+            };
+
+            BiblicalTournamentManager.prototype.generateTournamentSummary = function() {
+                const topScorer = this.getTopScorer();
+                const mostWins = this.getMostWins();
+                const totalMatches = Object.keys(this.matches).length;
+                const completedMatches = Object.values(this.matches).filter(m => m.status === 'completed').length;
+                const progress = Math.round((completedMatches / totalMatches) * 100);
+
+                return {
+                    progress,
+                    completedMatches,
+                    totalMatches,
+                    topScorer,
+                    mostWins,
+                    currentStage: this.currentStage,
+                    activeTeams: Object.values(this.teams).filter(t => !t.eliminated).length,
+                    eliminatedTeams: Object.values(this.teams).filter(t => t.eliminated).length
+                };
+            };
+
+            BiblicalTournamentManager.prototype.validateTournamentIntegrity = function() {
+                const issues = [];
+
+                // Verificar equipos
+                Object.values(this.teams).forEach(team => {
+                    if (!team.id || !team.name || !team.category) {
+                        issues.push(`Equipo ${team.id || 'desconocido'} tiene datos incompletos`);
+                    }
+                    
+                    if (team.points < 0) {
+                        issues.push(`Equipo ${team.name} tiene puntos negativos`);
+                    }
+                });
+
+                // Verificar partidos
+                Object.values(this.matches).forEach(match => {
+                    if (match.status === 'completed') {
+                        if (match.scoreA === null || match.scoreB === null) {
+                            issues.push(`Partido ${match.id} marcado como completado pero sin puntuaciones`);
+                        }
+                        
+                        if (!match.winner) {
+                            issues.push(`Partido ${match.id} completado pero sin ganador definido`);
+                        }
+                    }
+                });
+
+                return issues;
+            };
+
+            BiblicalTournamentManager.prototype.repairTournamentData = function() {
+                const issues = this.validateTournamentIntegrity();
+                
+                if (issues.length === 0) {
+                    this.showNotification('No se encontraron problemas en los datos', 'success');
+                    return;
+                }
+
+                // Intentar reparar automáticamente
+                Object.values(this.matches).forEach(match => {
+                    if (match.status === 'completed' && match.scoreA !== null && match.scoreB !== null) {
+                        // Recalcular ganador
+                        if (match.scoreA > match.scoreB) {
+                            match.winner = match.teamA;
+                        } else if (match.scoreB > match.scoreA) {
+                            match.winner = match.teamB;
+                        } else {
+                            match.winner = 'draw';
+                        }
+                    }
+                });
+
+                // Recalcular estadísticas de equipos
+                Object.values(this.teams).forEach(team => {
+                    team.points = 0;
+                    team.matches = { played: 0, won: 0, lost: 0, drawn: 0 };
+                });
+
+                Object.values(this.matches).forEach(match => {
+                    if (match.status === 'completed') {
+                        this.updateTeamStats(match.teamA, match.teamB, match.scoreA, match.scoreB);
+                    }
+                });
+
+                this.showNotification(`Se repararon ${issues.length} problemas`, 'success');
+                this.loadInterface();
+            };
+        }
+
+        // Funciones adicionales globales
+        function shareMatchResult(matchId) {
+            const report = tournamentManager.generateMatchReport(matchId);
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Resultado del Partido - Concurso Bíblico 2025',
+                    text: report
+                });
+            } else {
+                // Fallback: copiar al portapapeles
+                navigator.clipboard.writeText(report).then(() => {
+                    tournamentManager.showNotification('Resultado copiado al portapapeles', 'success');
+                });
+            }
+        }
+
+        function exportMatchReport(matchId) {
+            tournamentManager.exportMatchReport(matchId);
+        }
+
+        function validateData() {
+            const issues = tournamentManager.validateTournamentIntegrity();
+            
+            if (issues.length === 0) {
+                tournamentManager.showNotification('✅ Todos los datos son válidos', 'success');
+            } else {
+                const message = `⚠️ Se encontraron ${issues.length} problemas:\n\n${issues.join('\n')}`;
+                alert(message);
+            }
+        }
+
+        function repairData() {
+            tournamentManager.repairTournamentData();
+        }
+
+        function clearLocalStorage() {
+            if (confirm('¿Estás seguro de que quieres eliminar todos los datos guardados localmente?')) {
+                localStorage.removeItem('biblicalTournament');
+                tournamentManager.showNotification('Datos locales eliminados', 'success');
+            }
+        }
+
+        function showTournamentSummary() {
+            const summary = tournamentManager.generateTournamentSummary();
+            
+            const summaryText = `
+                🏆 RESUMEN DEL TORNEO
+                
+                📊 Progreso: ${summary.progress}% (${summary.completedMatches}/${summary.totalMatches} partidos)
+                🎯 Fase actual: ${summary.currentStage}
+                
+                👥 Equipos:
+                • Activos: ${summary.activeTeams}
+                • Eliminados: ${summary.eliminatedTeams}
+                
+                🏅 Estadísticas destacadas:
+                • Más puntos: ${summary.topScorer?.name || 'N/A'} (${summary.topScorer?.totalPoints || 0} puntos)
+                • Más victorias: ${summary.mostWins?.name || 'N/A'} (${summary.mostWins?.matches?.won || 0} victorias)
+                
+                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                Sistema de Gestión - Concurso Bíblico 2025
+                Iglesia de los Elegidos
+            `;
+            
+            alert(summaryText);
+        }
+
+        // Funciones de configuración avanzada adicionales
+        function backupToCloud() {
+            // Simular backup a la nube
+            const data = {
+                teams: tournamentManager.teams,
+                matches: tournamentManager.matches,
+                calendar: tournamentManager.calendar,
+                settings: tournamentManager.settings,
+                currentStage: tournamentManager.currentStage,
+                backupDate: new Date().toISOString()
+            };
+            
+            // En una implementación real, aquí se enviaría a un servidor
+            console.log('Backup data:', data);
+            tournamentManager.showNotification('Backup simulado completado', 'success');
+        }
+
+        function restoreFromCloud() {
+            // Simular restauración desde la nube
+            tournamentManager.showNotification('Función de restauración no implementada en demo', 'warning');
+        }
+
+        // Eventos adicionales
+        document.addEventListener('beforeunload', function(e) {
+            // Guardar antes de cerrar
+            if (tournamentManager) {
+                const data = {
+                    teams: tournamentManager.teams,
+                    matches: tournamentManager.matches,
+                    calendar: tournamentManager.calendar,
+                    settings: tournamentManager.settings,
+                    currentStage: tournamentManager.currentStage,
+                    lastSaved: new Date().toISOString()
+                };
+                
+                localStorage.setItem('biblicalTournament', JSON.stringify(data));
+            }
+        });
+
+        // Función para generar fixture automático (bonus)
+        function generateRandomFixture() {
+            if (confirm('¿Generar un fixture aleatorio? Esto sobrescribirá los enfrentamientos actuales.')) {
+                const teams = Object.keys(tournamentManager.teams);
+                const shuffled = teams.sort(() => Math.random() - 0.5);
+                
+                // Reorganizar primeros enfrentamientos
+                let matchIndex = 1;
+                for (let i = 0; i < shuffled.length; i += 2) {
+                    if (i + 1 < shuffled.length && matchIndex <= 6) {
+                        const matchId = `match_${Math.ceil(matchIndex / 2)}_${((matchIndex - 1) % 2) + 1}`;
+                        const match = tournamentManager.matches[matchId];
+                        
+                        if (match && match.status === 'pending') {
+                            match.teamA = shuffled[i];
+                            match.teamB = shuffled[i + 1];
+                        }
+                        
+                        matchIndex++;
+                    }
+                }
+                
+                tournamentManager.loadInterface();
+                tournamentManager.showNotification('Fixture aleatorio generado', 'success');
+            }
+        }
+
+        // Función de ayuda contextual
+        function showHelp() {
+            const helpText = `
+                🆘 AYUDA DEL SISTEMA
+                
+                📋 GESTIÓN DE EQUIPOS:
+                • Visualiza todos los equipos participantes
+                • Consulta estadísticas individuales
+                • Monitorea el progreso de cada equipo
+                
+                📅 CALENDARIO:
+                • Ve todos los encuentros programados
+                • Consulta fechas y horarios
+                • Verifica el estado de cada jornada
+                
+                ⚽ PARTIDOS:
+                • Registra resultados de los encuentros
+                • Edita puntuaciones si es necesario
+                • Genera reportes de partidos
+                
+                🏆 ELIMINATORIAS:
+                • Visualiza el cuadro de eliminación
+                • Sigue el progreso del torneo
+                • Ve los clasificados a cada fase
+                
+                📊 ESTADÍSTICAS:
+                • Consulta la tabla de posiciones
+                • Ve estadísticas generales
+                • Analiza el rendimiento de equipos
+                
+                ⚙️ CONFIGURACIÓN:
+                • Ajusta puntuaciones por resultado
+                • Exporta e importa datos
+                • Reinicia el torneo si es necesario
+                
+                💾 GUARDADO AUTOMÁTICO:
+                • Los datos se guardan cada 30 segundos
+                • Se conservan al cerrar y abrir el navegador
+                • Usa las opciones de exportación para respaldos
+                
+                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                Sistema desarrollado para la Iglesia de los Elegidos
+                Organizador: PETERLY BRENORD | Agosto 2025
+            `;
+            
+            alert(helpText);
+        }
+
+        // Agregar botón de ayuda al header
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const header = document.querySelector('.header');
+                if (header) {
+                    const helpButton = document.createElement('button');
+                    helpButton.innerHTML = '❓ Ayuda';
+                    helpButton.className = 'btn secondary';
+                    helpButton.style.cssText = 'position: absolute; top: 1rem; right: 1rem; padding: 0.5rem 1rem;';
+                    helpButton.onclick = showHelp;
+                    header.style.position = 'relative';
+                    header.appendChild(helpButton);
+                }
+            }, 1000);
+        });
+
+        console.log('🏛️ Sistema de Gestión del Concurso Bíblico 2025 - Iglesia de los Elegidos');
+        console.log('📋 Organizador: PETERLY BRENORD');
+        console.log('✅ Sistema cargado exitosamente');
+        console.log('💾 Auto-guardado activado cada 30 segundos');
+    </script>
+</body>
+</html>
